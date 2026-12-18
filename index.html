@@ -1,10 +1,88 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GOZA | Faulu Kirahisi</title>
+  <script src="https://jsdelivr.net"></script>
+  <style>
+    :root {
+      --kijani: #059669;
+      --kijani-giza: #047857;
+      --nyekundu: #dc2626;
+      --nyekundu-giza: #b91c1c;
+      --giza: #111827;
+      --mwanga: #f9fafb;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+    body { background-color: var(--mwanga); color: var(--giza); line-height: 1.6; }
+    
+    header {
+      background: linear-gradient(135deg, var(--kijani-giza), var(--kijani));
+      color: white;
+      padding: 15px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+    .logo { font-size: 1.6rem; font-weight: 900; letter-spacing: 1px; }
+    .logo span { color: #fca5a5; background: var(--nyekundu); padding: 2px 6px; border-radius: 5px; font-size: 0.9rem; margin-left: 4px; }
+    .btn-pakia {
+      background-color: var(--nyekundu);
+      color: white;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 6px;
+      font-weight: bold;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+
+    .hero {
+      background-color: var(--giza);
+      color: white;
+      padding: 35px 20px;
+      text-align: center;
+      border-bottom: 4px solid var(--nyekundu);
+    }
+    .hero h1 { font-size: 1.8rem; margin-bottom: 10px; }
+    .hero p { color: #d1d5db; font-size: 0.95rem; margin-bottom: 20px; }
+    .search-box {
+      display: flex;
+      max-width: 500px;
+      margin: 0 auto;
+      background: white;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    .search-box input { flex: 1; border: none; padding: 12px 15px; font-size: 0.95rem; outline: none; }
+    .search-box button { background-color: var(--kijani); color: white; border: none; padding: 0 20px; font-weight: bold; cursor: pointer; }
+
+    .vyuo {
+      display: flex;
+      gap: 10px;
+      overflow-x: auto;
+      padding: 15px 20px;
+      background: white;
+      border-bottom: 1px solid #e5e7eb;
+    }
+    .chuo-tag {
+      background: #ecfdf5;
+      color: var(--kijani-giza);
+      border: 1px solid var(--kijani);
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 0.85rem;
       font-weight: 600;
       white-space: nowrap;
       cursor: pointer;
     }
     .chuo-tag.active { background: var(--kijani); color: white; }
 
-    /* Notes List */
     .container { padding: 20px; max-width: 800px; margin: 0 auto; }
     .section-title { font-size: 1.2rem; margin-bottom: 15px; border-left: 4px solid var(--nyekundu); padding-left: 10px; }
     .card {
@@ -44,14 +122,12 @@
       font-weight: bold;
       cursor: pointer;
     }
-    .btn-nunua:hover { background-color: var(--kijani-giza); }
 
-    /* Modal ya Malipo */
     .modal {
       display: none;
       position: fixed;
       top: 0; left: 0; width: 100%; height: 100%;
-      background: rgba(0,0,0,0.6);
+      background: rgba(0,0,0,0.65);
       justify-content: center;
       align-items: center;
       padding: 20px;
@@ -59,32 +135,36 @@
     }
     .modal-content {
       background: white;
-      padding: 25px;
+      padding: 22px;
       border-radius: 12px;
       width: 100%;
-      max-width: 400px;
-      text-align: center;
+      max-width: 420px;
+      text-align: left;
       border-top: 5px solid var(--kijani);
+      max-height: 90vh;
+      overflow-y: auto;
     }
-    .modal-content h3 { margin-bottom: 10px; color: var(--giza); }
-    .modal-content input {
+    .modal-content h3 { margin-bottom: 10px; color: var(--giza); text-align: center; }
+    .form-group { margin-bottom: 12px; }
+    .form-group label { display: block; font-size: 0.85rem; font-weight: bold; margin-bottom: 4px; }
+    .form-group input, .form-group select, .form-group textarea {
       width: 100%;
-      padding: 12px;
-      margin: 15px 0;
+      padding: 10px;
       border: 1px solid #d1d5db;
       border-radius: 6px;
-      font-size: 1rem;
+      font-size: 0.95rem;
     }
-    .modal-btns { display: flex; gap: 10px; }
+    .modal-btns { display: flex; gap: 10px; margin-top: 15px; }
     .btn-lipa { flex: 1; background: var(--kijani); color: white; border: none; padding: 12px; border-radius: 6px; font-weight: bold; cursor: pointer; }
     .btn-funga { background: var(--nyekundu); color: white; border: none; padding: 12px 15px; border-radius: 6px; font-weight: bold; cursor: pointer; }
+    .loading { text-align: center; padding: 30px; color: #6b7280; }
   </style>
 </head>
 <body>
 
   <header>
     <div class="logo">GOZA<span>EDU</span></div>
-    <button class="btn-pakia" onclick="alert('Sehemu ya kupakia notes (Upload) tutaiunganisha hivi karibuni!')">+ Pakia Notes</button>
+    <button class="btn-pakia" onclick="funguaAdmin()">+ Pakia Notes</button>
   </header>
 
   <section class="hero">
@@ -102,35 +182,95 @@
     <div class="chuo-tag" onclick="chujaChuo('SAUT', this)">SAUT</div>
     <div class="chuo-tag" onclick="chujaChuo('UDSM', this)">UDSM</div>
     <div class="chuo-tag" onclick="chujaChuo('UDOM', this)">UDOM</div>
+    <div class="chuo-tag" onclick="chujaChuo('VINGINE', this)">Vyuo Vingine</div>
   </div>
 
   <div class="container">
-    <h2 class="section-title">Notes Maarufu Leo</h2>
-    <div id="notesList"></div>
+    <h2 class="section-title">Notes na Past Papers</h2>
+    <div id="notesList"><div class="loading">Inapakia notes kutoka kwenye mfumo...</div></div>
   </div>
 
   <!-- Dirisha la Malipo -->
   <div class="modal" id="paymentModal">
-    <div class="modal-content">
+    <div class="modal-content" style="text-align: center;">
       <h3 id="modalTitle">Lipia Notes</h3>
       <p id="modalPrice" style="color: #059669; font-weight: bold;"></p>
-      <p style="font-size: 0.85rem; color: #4b5563; margin-top: 5px;">Weka namba yako ya M-Pesa, Tigo Pesa au Airtel Money kupokea ujumbe wa malipo:</p>
-      <input type="tel" id="phoneNumber" placeholder="Mfano: 0754 000 000">
+      <p style="font-size: 0.85rem; color: #4b5563; margin-top: 8px;">Weka namba yako ya M-Pesa, Mixx by Yas (Tigo Pesa) au Airtel Money:</p>
+      <div class="form-group" style="margin-top: 12px;">
+        <input type="tel" id="phoneNumber" placeholder="Mfano: 0754 000 000">
+      </div>
       <div class="modal-btns">
-        <button class="btn-funga" onclick="fungaModal()">Ghairi</button>
+        <button class="btn-funga" onclick="fungaModal('paymentModal')">Ghairi</button>
         <button class="btn-lipa" onclick="kamilishaMalipo()">Lipa Sasa</button>
       </div>
     </div>
   </div>
 
+  <!-- Dirisha la Admin (Kupakia Notes) -->
+  <div class="modal" id="adminModal">
+    <div class="modal-content">
+      <h3 style="color: var(--nyekundu);">Admin: Pakia Notes Mpya</h3>
+      <div class="form-group">
+        <label>Chagua Chuo:</label>
+        <select id="adminChuo">
+          <option value="CBE">CBE</option>
+          <option value="SAUT">SAUT</option>
+          <option value="UDSM">UDSM</option>
+          <option value="UDOM">UDOM</option>
+          <option value="VINGINE">Vyuo Vingine</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Jina la Somo / Kozi:</label>
+        <input type="text" id="adminSomo" placeholder="Mfano: Bookkeeping (ACT04101)">
+      </div>
+      <div class="form-group">
+        <label>Maelezo Mafupi:</label>
+        <textarea id="adminMaelezo" rows="2" placeholder="Mfano: Notes kamili za Topic 1-4 na Past Papers"></textarea>
+      </div>
+      <div class="form-group">
+        <label>Bei (Andika BURE au kiasi mfano TZS 1,000):</label>
+        <input type="text" id="adminBei" value="TZS 1,000">
+      </div>
+      <div class="form-group">
+        <label>Chagua Faili la PDF kwenye Simu Yako:</label>
+        <input type="file" id="adminPdf" accept=".pdf">
+      </div>
+      <div class="modal-btns">
+        <button class="btn-funga" onclick="fungaModal('adminModal')">Funga</button>
+        <button class="btn-lipa" id="btnSubmitUpload" onclick="pakiaPdf()">Pakia Sasa</button>
+      </div>
+    </div>
+  </div>
+
   <script>
-    const notesData = [
-      { id: 1, chuo: "CBE", somo: "Bookkeeping & Basic Accounting (ACT04101)", maelezo: "Notes kamili za Topic 1-5 pamoja na maswali na majibu ya mazoezi.", bei: "TZS 1,000" },
-      { id: 2, chuo: "CBE", somo: "Basics of Communication Skills (BAT04103)", maelezo: "Muhtasari wa mitihani iliyopita (Past Papers 2022-2025) na majibu.", bei: "TZS 1,000" },
-      { id: 3, chuo: "SAUT", somo: "Principles of Procurement & Supply Chain", maelezo: "Mwongozo wa manunuzi ya umma Tanzania na mifano halisi.", bei: "TZS 1,500" },
-      { id: 4, chuo: "UDSM", somo: "Elementary Business Mathematics", maelezo: "Fomula zote muhimu na mbinu za kujibu maswali ya mahesabu.", bei: "TZS 1,000" },
-      { id: 5, chuo: "UDOM", somo: "Fundamentals of Computer Applications", maelezo: "Notes nyepesi za Excel, Word na mifumo ya kompyuta.", bei: "BURE" }
-    ];
+    const SUPABASE_URL = 'https://supabase.co';
+    const SUPABASE_KEY = 'sb_publishable_XHqxdMrJgFla35rW3eEDGw_PMtX4qf3';
+    const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+    let notesZote = [];
+    let pdfYaSasa = '';
+
+    async function letaNotes() {
+      const container = document.getElementById('notesList');
+      const { data, error } = await supabaseClient
+        .from('notes')
+        .select('*')
+        .order('created_at', { ascending: false });
+
+      if (error) {
+        container.innerHTML = '<div class="loading">Tatizo la mtandao. Tafadhali refresh ukurasa.</div>';
+        return;
+      }
+
+      if (!data || data.length === 0) {
+        container.innerHTML = '<div class="loading">Bado hakuna notes zilizopakiwa. Bonyeza "+ Pakia Notes" juu kulia kuweka za kwanza!</div>';
+        return;
+      }
+
+      notesZote = data;
+      onyeshaNotes(notesZote);
+    }
 
     function onyeshaNotes(data) {
       const container = document.getElementById('notesList');
@@ -140,59 +280,3 @@
           <div class="card">
             <span class="badge">${item.chuo}</span>
             <h3>${item.somo}</h3>
-            <p>${item.maelezo}</p>
-            <div class="card-footer">
-              <span class="price">${item.bei}</span>
-              <button class="btn-nunua" onclick="funguaModal('${item.somo}', '${item.bei}')">
-                ${item.bei === 'BURE' ? 'Pakua Bure' : 'Lipia & Pakua'}
-              </button>
-            </div>
-          </div>
-        `;
-      });
-    }
-
-    function tafutaNotes() {
-      const neno = document.getElementById('searchInput').value.toLowerCase();
-      const matokeo = notesData.filter(n => n.somo.toLowerCase().includes(neno) || n.chuo.toLowerCase().includes(neno));
-      onyeshaNotes(matokeo);
-    }
-
-    function chujaChuo(chuo, element) {
-      document.querySelectorAll('.chuo-tag').forEach(el => el.classList.remove('active'));
-      element.classList.add('active');
-      if (chuo === 'ALL') {
-        onyeshaNotes(notesData);
-      } else {
-        onyeshaNotes(notesData.filter(n => n.chuo === chuo));
-      }
-    }
-
-    function funguaModal(somo, bei) {
-      if (bei === 'BURE') {
-        alert('Hongera! Faili lako la "' + somo + '" limeanza kupakuliwa (Download)...');
-        return;
-      }
-      document.getElementById('modalTitle').innerText = somo;
-      document.getElementById('modalPrice').innerText = "Kiasi: " + bei;
-      document.getElementById('paymentModal').style.display = 'flex';
-    }
-
-    function fungaModal() {
-      document.getElementById('paymentModal').style.display = 'none';
-    }
-
-    function kamilishaMalipo() {
-      const simu = document.getElementById('phoneNumber').value;
-      if (simu.length < 9) {
-        alert('Tafadhali weka namba sahihi ya simu!');
-        return;
-      }
-      alert('Ujumbe wa malipo (USSD Push) umetumwa kwenda ' + simu + '. Weka PIN yako kukamilisha!');
-      fungaModal();
-    }
-
-    onyeshaNotes(notesData);
-  </script>
-</body>
-</html>
