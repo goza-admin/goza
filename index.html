@@ -69,29 +69,38 @@ header{background:#047857;color:#fff;padding:14px 18px;display:flex;justify-cont
 <div class="wrap" id="list"><p style="text-align:center">Inapakia notes...</p></div>
 
 <script>
-const db = window.supabase.createClient('https://supabase.co','sb_publishable_XHqxdMrJgFla35rW3eEDGw_PMtX4qf3');
-let zote = [], chuoSasa = 'ALL', linkSasa = '';
+var db = null;
+var zote = [], chuoSasa = 'ALL', linkSasa = '';
+
+function pataDb() {
+  if (!db && window.supabase) {
+    db = window.supabase.createClient('https://supabase.co', 'sb_publishable_XHqxdMrJgFla35rW3eEDGw_PMtX4qf3');
+  }
+  return db;
+}
 
 function geuzaForm(){
-  const b = document.getElementById('adminBox');
+  var b = document.getElementById('adminBox');
   b.style.display = (b.style.display === 'block') ? 'none' : 'block';
 }
 
 async function pakia(){
+  var client = pataDb();
+  if(!client) return alert('Mtandao wa Supabase haujapakia bado. Tafadhali refresh ukurasa.');
   if(document.getElementById('pass').value.trim() !== 'goza2026') return alert('Weka nenosiri sahihi: goza2026');
-  const somo = document.getElementById('somo').value.trim();
-  const file = document.getElementById('pdf').files[0];
+  var somo = document.getElementById('somo').value.trim();
+  var file = document.getElementById('pdf').files[0];
   if(!somo || !file) return alert('Jaza jina la somo na uchague faili la PDF!');
-  const btn = document.getElementById('subBtn');
+  var btn = document.getElementById('subBtn');
   btn.innerText = 'Inapakia...'; btn.disabled = true;
 
   try {
-    const fname = Date.now() + '_' + file.name.replace(/[^a-zA-Z0-9.]/g,'_');
-    const {error: e1} = await db.storage.from('notes-pdfs').upload(fname, file);
-    if(e1){ btn.innerText='Pakia Sasa'; btn.disabled=false; return alert('Hitilafu PDF: ' + e1.message); }
+    var fname = Date.now() + '_' + file.name.replace(/[^a-zA-Z0-9.]/g,'_');
+    var res1 = await client.storage.from('notes-pdfs').upload(fname, file);
+    if(res1.error){ btn.innerText='Pakia Sasa'; btn.disabled=false; return alert('Hitilafu PDF: ' + res1.error.message); }
 
-    const url = db.storage.from('notes-pdfs').getPublicUrl(fname).data.publicUrl;
-    const {error: e2} = await db.from('notes').insert([{
+    var url = client.storage.from('notes-pdfs').getPublicUrl(fname).data.publicUrl;
+    var res2 = await client.from('notes').insert([{
       chuo: document.getElementById('chuo').value,
       somo: somo,
       maelezo: document.getElementById('maelezo').value,
@@ -99,7 +108,7 @@ async function pakia(){
       pdf_url: url
     }]);
     btn.innerText = 'Pakia Sasa'; btn.disabled = false;
-    if(e2) return alert('Hitilafu Database: ' + e2.message);
+    if(res2.error) return alert('Hitilafu Database: ' + res2.error.message);
     alert('Hongera! Notes zimepakiwa!');
     geuzaForm();
     leta();
@@ -110,34 +119,37 @@ async function pakia(){
 }
 
 async function leta(){
-  const {data, error} = await db.from('notes').select('*').order('created_at',{ascending:false});
-  if(error) return document.getElementById('list').innerHTML = '<p>Hitilafu: '+error.message+'</p>';
-  zote = data || [];
+  var client = pataDb();
+  if(!client) return document.getElementById('list').innerHTML = '<p style="text-align:center">Imeshindwa kuunganisha. Refresh ukurasa.</p>';
+  var res = await client.from('notes').select('*').order('created_at',{ascending:false});
+  if(res.error) return document.getElementById('list').innerHTML = '<p>Hitilafu: '+res.error.message+'</p>';
+  zote = res.data || [];
   chuja();
 }
 
 function chaguaChuo(c, el){
   chuoSasa = c;
-  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(function(t){ t.classList.remove('active'); });
   el.classList.add('active');
   chuja();
 }
 
 function chuja(){
-  const q = document.getElementById('q').value.toLowerCase();
-  const res = zote.filter(n => (chuoSasa==='ALL' || n.chuo===chuoSasa) && (n.somo.toLowerCase().includes(q) || n.chuo.toLowerCase().includes(q)));
-  const box = document.getElementById('list');
+  var q = document.getElementById('q').value.toLowerCase();
+  var res = zote.filter(function(n){ return (chuoSasa==='ALL' || n.chuo===chuoSasa) && (n.somo.toLowerCase().includes(q) || n.chuo.toLowerCase().includes(q)); });
+  var box = document.getElementById('list');
   if(!res.length) return box.innerHTML = '<p style="text-align:center;color:#666">Hakuna notes bado. Bonyeza <b>+ Pakia Notes</b> juu kulia kuweka za kwanza!</p>';
-  box.innerHTML = res.map(n => `
-    <div class="card">
-      <span class="tag">${n.chuo}</span>
-      <h3 style="margin:6px 0">${n.somo}</h3>
-      <p style="margin:0;font-size:14px;color:#555">${n.maelezo || ''}</p>
-      <div class="row">
-        <b style="color:#047857">${n.bei}</b>
-        <button type="button" class="btn btn-g" onclick="fungua('${n.somo.replace(/'/g,"")}','${n.bei}','${n.pdf_url}')">${n.bei.toUpperCase()==='BURE'?'Pakua Bure':'Lipia & Pakua'}</button>
-      </div>
-    </div>`).join('');
+  box.innerHTML = res.map(function(n){
+    var isFree = n.bei.toUpperCase()==='BURE';
+    return '<div class="card">' +
+      '<span class="tag">' + n.chuo + '</span>' +
+      '<h3 style="margin:6px 0">' + n.somo + '</h3>' +
+      '<p style="margin:0;font-size:14px;color:#555">' + (n.maelezo || '') + '</p>' +
+      '<div class="row">' +
+        '<b style="color:#047857">' + n.bei + '</b>' +
+        '<button type="button" class="btn btn-g" onclick="fungua(\'' + n.somo.replace(/'/g,"") + '\',\'' + n.bei + '\',\'' + n.pdf_url + '\')">' + (isFree ? 'Pakua Bure' : 'Lipia & Pakua') + '</button>' +
+      '</div></div>';
+  }).join('');
 }
 
 function fungua(s, b, u){
