@@ -69,7 +69,7 @@ header{background:#047857;color:#fff;padding:14px 18px;display:flex;justify-cont
 <div class="wrap" id="list"><p style="text-align:center">Inapakia notes...</p></div>
 
 <script>
-const db = supabase.createClient('https://supabase.co','sb_publishable_XHqxdMrJgFla35rW3eEDGw_PMtX4qf3');
+const db = window.supabase.createClient('https://supabase.co','sb_publishable_XHqxdMrJgFla35rW3eEDGw_PMtX4qf3');
 let zote = [], chuoSasa = 'ALL', linkSasa = '';
 
 function geuzaForm(){
@@ -85,23 +85,28 @@ async function pakia(){
   const btn = document.getElementById('subBtn');
   btn.innerText = 'Inapakia...'; btn.disabled = true;
 
-  const fname = Date.now() + '_' + file.name.replace(/[^a-zA-Z0-9.]/g,'_');
-  const {error: e1} = await db.storage.from('notes-pdfs').upload(fname, file);
-  if(e1){ btn.innerText='Pakia Sasa'; btn.disabled=false; return alert('Hitilafu PDF: ' + e1.message); }
+  try {
+    const fname = Date.now() + '_' + file.name.replace(/[^a-zA-Z0-9.]/g,'_');
+    const {error: e1} = await db.storage.from('notes-pdfs').upload(fname, file);
+    if(e1){ btn.innerText='Pakia Sasa'; btn.disabled=false; return alert('Hitilafu PDF: ' + e1.message); }
 
-  const url = db.storage.from('notes-pdfs').getPublicUrl(fname).data.publicUrl;
-  const {error: e2} = await db.from('notes').insert([{
-    chuo: document.getElementById('chuo').value,
-    somo: somo,
-    maelezo: document.getElementById('maelezo').value,
-    bei: document.getElementById('bei').value.trim() || 'BURE',
-    pdf_url: url
-  }]);
-  btn.innerText = 'Pakia Sasa'; btn.disabled = false;
-  if(e2) return alert('Hitilafu Database: ' + e2.message);
-  alert('Hongera! Notes zimepakiwa!');
-  geuzaForm();
-  leta();
+    const url = db.storage.from('notes-pdfs').getPublicUrl(fname).data.publicUrl;
+    const {error: e2} = await db.from('notes').insert([{
+      chuo: document.getElementById('chuo').value,
+      somo: somo,
+      maelezo: document.getElementById('maelezo').value,
+      bei: document.getElementById('bei').value.trim() || 'BURE',
+      pdf_url: url
+    }]);
+    btn.innerText = 'Pakia Sasa'; btn.disabled = false;
+    if(e2) return alert('Hitilafu Database: ' + e2.message);
+    alert('Hongera! Notes zimepakiwa!');
+    geuzaForm();
+    leta();
+  } catch (err) {
+    btn.innerText = 'Pakia Sasa'; btn.disabled = false;
+    alert('Tatizo: ' + err.message);
+  }
 }
 
 async function leta(){
