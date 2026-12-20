@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>GOZA EDU</title>
-<script src="https://jsdelivr.net"></script>
+<script src="https://unpkg.com"></script>
 <style>
 body{font-family:sans-serif;margin:0;background:#f4f4f5;color:#111}
 header{background:#047857;color:#fff;padding:14px 18px;display:flex;justify-content:space-between;align-items:center}
@@ -71,10 +71,13 @@ header{background:#047857;color:#fff;padding:14px 18px;display:flex;justify-cont
 <script>
 var db = null;
 var zote = [], chuoSasa = 'ALL', linkSasa = '';
+var sbHost = 'kuiyxdtvqrwzrytlnlrz';
+var sbUrl = 'https://' + sbHost + '.supabase.co';
+var sbKey = 'sb_publishable_XHqxdMrJgFla35rW3eEDGw_PMtX4qf3';
 
 function pataDb() {
   if (!db && window.supabase) {
-    db = window.supabase.createClient('https://supabase.co', 'sb_publishable_XHqxdMrJgFla35rW3eEDGw_PMtX4qf3');
+    db = window.supabase.createClient(sbUrl, sbKey);
   }
   return db;
 }
@@ -86,7 +89,7 @@ function geuzaForm(){
 
 async function pakia(){
   var client = pataDb();
-  if(!client) return alert('Mtandao wa Supabase haujapakia bado. Tafadhali refresh ukurasa.');
+  if(!client) return alert('Mtandao wa Supabase haujapakia. Hakikisha una intaneti kisha refresh.');
   if(document.getElementById('pass').value.trim() !== 'goza2026') return alert('Weka nenosiri sahihi: goza2026');
   var somo = document.getElementById('somo').value.trim();
   var file = document.getElementById('pdf').files[0];
