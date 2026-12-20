@@ -1,178 +1,218 @@
 <!DOCTYPE html>
 <html lang="sw">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>GOZA EDU</title>
-<style>
-body{font-family:sans-serif;margin:0;background:#f4f4f5;color:#111}
-header{background:#047857;color:#fff;padding:14px 18px;display:flex;justify-content:space-between;align-items:center}
-.btn{background:#dc2626;color:#fff;border:0;padding:9px 14px;border-radius:6px;font-weight:bold;cursor:pointer}
-.btn-g{background:#059669}
-.hero{background:#111827;color:#fff;padding:25px 16px;text-align:center;border-bottom:4px solid #dc2626}
-.hero input{width:90%;max-width:400px;padding:11px;border-radius:6px;border:0;margin-top:10px}
-.tabs{display:flex;gap:8px;overflow-x:auto;padding:12px 16px;background:#fff}
-.tab{padding:6px 14px;border:1px solid #059669;border-radius:20px;color:#047857;font-size:14px;cursor:pointer;white-space:nowrap}
-.tab.active{background:#059669;color:#fff}
-.wrap{max-width:700px;margin:16px auto;padding:0 16px}
-.card{background:#fff;padding:15px;border-radius:8px;margin-bottom:12px;border-left:4px solid #059669}
-.tag{background:#fee2e2;color:#b91c1c;padding:2px 8px;border-radius:4px;font-size:12px;font-weight:bold}
-.row{display:flex;justify-content:space-between;align-items:center;margin-top:10px;padding-top:8px;border-top:1px solid #eee}
-.box{display:none;background:#fff;padding:18px;margin:16px auto;max-width:450px;border-radius:10px;border:2px solid #dc2626}
-.box input,.box select,.box textarea{width:100%;padding:10px;margin:6px 0 12px;border:1px solid #ccc;border-radius:6px;box-sizing:border-box}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GOZA - Maktaba ya Notes za Vyuo</title>
+  <script src="https://tailwindcss.com"></script>
+  <script src="https://jsdelivr.net"></script>
 </head>
-<body>
-<header>
-  <b>GOZA <span style="background:#dc2626;padding:2px 6px;border-radius:4px;font-size:12px">EDU</span></b>
-  <button type="button" class="btn" onclick="geuzaForm()">+ Pakia Notes</button>
-</header>
+<body class="bg-gray-50 text-gray-800 font-sans">
 
-<div class="box" id="adminBox">
-  <h3 style="color:#dc2626;margin-top:0">Admin: Pakia Notes</h3>
-  <input type="password" id="pass" placeholder="Nenosiri (goza2026)">
-  <select id="chuo"><option>CBE</option><option>SAUT</option><option>UDSM</option><option>UDOM</option><option>VINGINE</option></select>
-  <input type="text" id="somo" placeholder="Jina la Somo (mf. Bookkeeping)">
-  <textarea id="maelezo" rows="2" placeholder="Maelezo mafupi"></textarea>
-  <input type="text" id="bei" value="BURE" placeholder="Bei (mf. BURE au TZS 1,000)">
-  <input type="file" id="pdf" accept=".pdf">
-  <div style="display:flex;gap:10px">
-    <button type="button" class="btn" onclick="geuzaForm()">Funga</button>
-    <button type="button" class="btn btn-g" style="flex:1" id="subBtn" onclick="pakia()">Pakia Sasa</button>
+  <!-- Header -->
+  <header class="bg-blue-700 text-white shadow-md sticky top-0 z-10">
+    <div class="max-w-4xl mx-auto px-4 py-4 flex justify-between items-center">
+      <div>
+        <h1 class="text-2xl font-bold tracking-wide">GOZA</h1>
+        <p class="text-xs text-blue-200">Notes na Past Papers za Vyuo</p>
+      </div>
+      <button onclick="funguaModal()" class="bg-white text-blue-700 font-semibold px-4 py-2 rounded-lg shadow hover:bg-blue-50 transition">
+        + Pakia Notes
+      </button>
+    </div>
+  </header>
+
+  <!-- Sehemu ya Kutafuta -->
+  <main class="max-w-4xl mx-auto px-4 py-6">
+    <div class="bg-white p-4 rounded-xl shadow-sm mb-6 flex flex-col sm:flex-row gap-3">
+      <input type="text" id="tafutaInput" onkeyup="chujaNotes()" placeholder="Tafuta jina la somo au mada..." class="flex-1 border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500">
+      <select id="chujaChuo" onchange="chujaNotes()" class="border border-gray-300 rounded-lg px-4 py-2 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500">
+        <option value="">Vyuo Vyote</option>
+        <option value="CBE">CBE</option>
+        <option value="UDSM">UDSM</option>
+        <option value="UDOM">UDOM</option>
+        <option value="IFM">IFM</option>
+        <option value="TIA">TIA</option>
+        <option value="SAUT">SAUT</option>
+        <option value="MUST">MUST</option>
+        <option value="ARDHI">ARDHI</option>
+        <option value="MZUMBE">MZUMBE</option>
+        <option value="Vyuo Vingine">Vyuo Vingine</option>
+      </select>
+    </div>
+
+    <!-- Orodha ya Notes -->
+    <div id="orodhaNotes" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <p id="ujumbeHali" class="text-center text-gray-500 col-span-full py-10">Inapakia notes...</p>
+    </div>
+  </main>
+
+  <!-- Modal ya Kupakia Notes -->
+  <div id="uploadModal" class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center p-4 z-50">
+    <div class="bg-white rounded-xl max-w-md w-full p-6 shadow-xl">
+      <div class="flex justify-between items-center mb-4">
+        <h2 class="text-xl font-bold text-gray-800">Pakia Notes Mpya</h2>
+        <button onclick="fungaModal()" class="text-gray-500 hover:text-gray-700 text-2xl">&times;</button>
+      </div>
+
+      <form id="uploadForm" onsubmit="pakiaNotes(event)" class="space-y-4">
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1">Nywila ya Admin (Password)</label>
+          <input type="password" id="adminPass" required placeholder="Ingiza nywila ya kupakia" class="w-full border border-gray-300 rounded-lg px-3 py-2">
+        </div>
+
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1">Chuo</label>
+          <select id="chuoInput" required class="w-full border border-gray-300 rounded-lg px-3 py-2 bg-white">
+            <option value="CBE">CBE</option>
+            <option value="UDSM">UDSM</option>
+            <option value="UDOM">UDOM</option>
+            <option value="IFM">IFM</option>
+            <option value="TIA">TIA</option>
+            <option value="SAUT">SAUT</option>
+            <option value="MUST">MUST</option>
+            <option value="ARDHI">ARDHI</option>
+            <option value="MZUMBE">MZUMBE</option>
+            <option value="Vyuo Vingine">Vyuo Vingine</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1">Jina la Somo / Moduli</label>
+          <input type="text" id="somoInput" required placeholder="Mfano: Bookkeeping ACT04101" class="w-full border border-gray-300 rounded-lg px-3 py-2">
+        </div>
+
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1">Chagua Faili la PDF</label>
+          <input type="file" id="pdfFile" accept="application/pdf" required class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm">
+        </div>
+
+        <button type="submit" id="btnPakia" class="w-full bg-blue-700 text-white font-semibold py-2.5 rounded-lg hover:bg-blue-800 transition">
+          Pakia Sasa
+        </button>
+      </form>
+    </div>
   </div>
-</div>
 
-<div class="box" id="payBox" style="border-color:#059669;text-align:center">
-  <h3 id="pTitle">Lipia Notes</h3>
-  <p id="pPrice" style="color:#059669;font-weight:bold"></p>
-  <input type="tel" id="simu" placeholder="Namba ya M-Pesa / Mixx / Airtel">
-  <div style="display:flex;gap:10px">
-    <button type="button" class="btn" onclick="document.getElementById('payBox').style.display='none'">Ghairi</button>
-    <button type="button" class="btn btn-g" style="flex:1" onclick="lipa()">Lipa Sasa</button>
-  </div>
-</div>
+  <script>
+    const SUPABASE_URL = 'https://ldyvypsvphczljpkekfe.supabase.co';
+    const SUPABASE_KEY = 'sb_publishable_4I-FikUv9GjJ3SdtrlWHbw_atPD6Nf5';
+    const ADMIN_PASSWORD = 'goza2026';
 
-<div class="hero">
-  <h2 style="margin:0">Faulu Kirahisi Kwenye Masomo</h2>
-  <input type="text" id="q" onkeyup="chuja()" placeholder="Tafuta somo au chuo...">
-</div>
+    const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+    let notesZote = [];
 
-<div class="tabs">
-  <div class="tab active" onclick="chaguaChuo('ALL',this)">Vyote</div>
-  <div class="tab" onclick="chaguaChuo('CBE',this)">CBE</div>
-  <div class="tab" onclick="chaguaChuo('SAUT',this)">SAUT</div>
-  <div class="tab" onclick="chaguaChuo('UDSM',this)">UDSM</div>
-  <div class="tab" onclick="chaguaChuo('UDOM',this)">UDOM</div>
-</div>
+    function funguaModal() {
+      document.getElementById('uploadModal').classList.remove('hidden');
+      document.getElementById('uploadModal').classList.add('flex');
+    }
 
-<div class="wrap" id="list"><p style="text-align:center">Inaunganisha na mfumo...</p></div>
+    function fungaModal() {
+      document.getElementById('uploadModal').classList.add('hidden');
+      document.getElementById('uploadModal').classList.remove('flex');
+    }
 
-<script>
-var db = null;
-var zote = [], chuoSasa = 'ALL', linkSasa = '';
-var sbUrl = 'https://' + 'kuiyxdtvqrwzrytlnlrz' + '.supabase.co';
-var sbKey = 'sb_publishable_XHqxdMrJgFla35rW3eEDGw_PMtX4qf3';
+    async function letaNotes() {
+      const ujumbeHali = document.getElementById('ujumbeHali');
+      const { data, error } = await supabaseClient
+        .from('notes')
+        .select('*')
+        .order('created_at', { ascending: false });
 
-function anzaMfumo() {
-  var s = document.createElement('script');
-  s.src = 'https://' + 'cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js';
-  s.onload = function() {
-    db = window.supabase.createClient(sbUrl, sbKey);
-    leta();
-  };
-  s.onerror = function() {
-    document.getElementById('list').innerHTML = '<p style="text-align:center;color:red">Imeshindwa kupakia mfumo. Angalia intaneti yako kisha refresh.</p>';
-  };
-  document.head.appendChild(s);
-}
+      if (error) {
+        ujumbeHali.textContent = 'Imeshindwa kupakia notes: ' + error.message;
+        return;
+      }
 
-function geuzaForm(){
-  var b = document.getElementById('adminBox');
-  b.style.display = (b.style.display === 'block') ? 'none' : 'block';
-}
+      notesZote = data || [];
+      onyeshaNotes(notesZote);
+    }
 
-async function pakia(){
-  if(!db) return alert('Subiri sekunde chache mfumo unamalizia kupakia, kisha bonyeza tena.');
-  if(document.getElementById('pass').value.trim() !== 'goza2026') return alert('Weka nenosiri sahihi: goza2026');
-  var somo = document.getElementById('somo').value.trim();
-  var file = document.getElementById('pdf').files[0];
-  if(!somo || !file) return alert('Jaza jina la somo na uchague faili la PDF!');
-  var btn = document.getElementById('subBtn');
-  btn.innerText = 'Inapakia...'; btn.disabled = true;
+    function onyeshaNotes(orodha) {
+      const kontena = document.getElementById('orodhaNotes');
+      if (orodha.length === 0) {
+        kontena.innerHTML = '<p class="text-center text-gray-500 col-span-full py-10">Hakuna notes bado. Bonyeza + Pakia Notes kuweka za kwanza.</p>';
+        return;
+      }
 
-  try {
-    var fname = Date.now() + '_' + file.name.replace(/[^a-zA-Z0-9.]/g,'_');
-    var res1 = await db.storage.from('notes-pdfs').upload(fname, file);
-    if(res1.error){ btn.innerText='Pakia Sasa'; btn.disabled=false; return alert('Hitilafu PDF: ' + res1.error.message); }
+      kontena.innerHTML = orodha.map(item => `
+        <div class="bg-white p-5 rounded-xl shadow-sm border border-gray-100 flex flex-col justify-between">
+          <div>
+            <span class="inline-block bg-blue-100 text-blue-800 text-xs font-semibold px-2.5 py-0.5 rounded mb-2">${item.chuo}</span>
+            <h3 class="text-lg font-bold text-gray-800 mb-3">${item.somo}</h3>
+          </div>
+          <a href="${item.file_url}" target="_blank" class="inline-block text-center bg-blue-600 text-white text-sm font-medium py-2 px-4 rounded-lg hover:bg-blue-700 transition">
+            Fungua / Pakua PDF
+          </a>
+        </div>
+      `).join('');
+    }
 
-    var url = db.storage.from('notes-pdfs').getPublicUrl(fname).data.publicUrl;
-    var res2 = await db.from('notes').insert([{
-      chuo: document.getElementById('chuo').value,
-      somo: somo,
-      maelezo: document.getElementById('maelezo').value,
-      bei: document.getElementById('bei').value.trim() || 'BURE',
-      pdf_url: url
-    }]);
-    btn.innerText = 'Pakia Sasa'; btn.disabled = false;
-    if(res2.error) return alert('Hitilafu Database: ' + res2.error.message);
-    alert('Hongera! Notes zimepakiwa!');
-    geuzaForm();
-    leta();
-  } catch (err) {
-    btn.innerText = 'Pakia Sasa'; btn.disabled = false;
-    alert('Tatizo: ' + err.message);
-  }
-}
+    function chujaNotes() {
+      const neno = document.getElementById('tafutaInput').value.toLowerCase();
+      const chuo = document.getElementById('chujaChuo').value;
 
-async function leta(){
-  var res = await db.from('notes').select('*').order('created_at',{ascending:false});
-  if(res.error) return document.getElementById('list').innerHTML = '<p>Hitilafu: '+res.error.message+'</p>';
-  zote = res.data || [];
-  chuja();
-}
+      const zilizochujwa = notesZote.filter(item => {
+        const linganaSomo = item.somo.toLowerCase().includes(neno);
+        const linganaChuo = chuo === '' || item.chuo === chuo;
+        return linganaSomo && linganaChuo;
+      });
 
-function chaguaChuo(c, el){
-  chuoSasa = c;
-  document.querySelectorAll('.tab').forEach(function(t){ t.classList.remove('active'); });
-  el.classList.add('active');
-  chuja();
-}
+      onyeshaNotes(zilizochujwa);
+    }
 
-function chuja(){
-  var q = document.getElementById('q').value.toLowerCase();
-  var res = zote.filter(function(n){ return (chuoSasa==='ALL' || n.chuo===chuoSasa) && (n.somo.toLowerCase().includes(q) || n.chuo.toLowerCase().includes(q)); });
-  var box = document.getElementById('list');
-  if(!res.length) return box.innerHTML = '<p style="text-align:center;color:#666">Hakuna notes bado. Bonyeza <b>+ Pakia Notes</b> juu kulia kuweka za kwanza!</p>';
-  box.innerHTML = res.map(function(n){
-    var isFree = n.bei.toUpperCase()==='BURE';
-    return '<div class="card">' +
-      '<span class="tag">' + n.chuo + '</span>' +
-      '<h3 style="margin:6px 0">' + n.somo + '</h3>' +
-      '<p style="margin:0;font-size:14px;color:#555">' + (n.maelezo || '') + '</p>' +
-      '<div class="row">' +
-        '<b style="color:#047857">' + n.bei + '</b>' +
-        '<button type="button" class="btn btn-g" onclick="fungua(\'' + n.somo.replace(/'/g,"") + '\',\'' + n.bei + '\',\'' + n.pdf_url + '\')">' + (isFree ? 'Pakua Bure' : 'Lipia & Pakua') + '</button>' +
-      '</div></div>';
-  }).join('');
-}
+    async function pakiaNotes(e) {
+      e.preventDefault();
+      const pass = document.getElementById('adminPass').value;
+      if (pass !== ADMIN_PASSWORD) {
+        alert('Nywila si sahihi!');
+        return;
+      }
 
-function fungua(s, b, u){
-  if(b.toUpperCase()==='BURE') return window.open(u,'_blank');
-  linkSasa = u;
-  document.getElementById('pTitle').innerText = s;
-  document.getElementById('pPrice').innerText = b;
-  document.getElementById('payBox').style.display = 'block';
-  window.scrollTo(0,0);
-}
+      const chuo = document.getElementById('chuoInput').value;
+      const somo = document.getElementById('somoInput').value;
+      const faili = document.getElementById('pdfFile').files[0];
+      const btn = document.getElementById('btnPakia');
 
-function lipa(){
-  if(document.getElementById('simu').value.length < 9) return alert('Weka namba sahihi ya simu');
-  alert('Malipo yamethibitishwa (Majaribio)! Faili linafunguka...');
-  document.getElementById('payBox').style.display = 'none';
-  window.open(linkSasa,'_blank');
-}
+      if (!faili) return;
 
-anzaMfumo();
-</script>
+      btn.disabled = true;
+      btn.textContent = 'Inapakia PDF... Tafadhali subiri';
+
+      try {
+        const jinaSafi = faili.name.replace(/[^a-zA-Z0-9._-]/g, '_');
+        const njiaFaili = `${Date.now()}_${jinaSafi}`;
+
+        const { error: uploadError } = await supabaseClient.storage
+          .from('notes')
+          .upload(njiaFaili, faili, { contentType: 'application/pdf' });
+
+        if (uploadError) throw uploadError;
+
+        const { data: urlData } = supabaseClient.storage
+          .from('notes')
+          .getPublicUrl(njiaFaili);
+
+        const { error: dbError } = await supabaseClient
+          .from('notes')
+          .insert([{ chuo: chuo, somo: somo, file_url: urlData.publicUrl }]);
+
+        if (dbError) throw dbError;
+
+        alert('Hongera! Notes zimepakiwa!');
+        document.getElementById('uploadForm').reset();
+        fungaModal();
+        letaNotes();
+
+      } catch (err) {
+        alert('Hitilafu: ' + err.message);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Pakia Sasa';
+      }
+    }
+
+    letaNotes();
+  </script>
 </body>
 </html>
