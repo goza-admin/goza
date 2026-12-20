@@ -4,29 +4,54 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>GOZA - Maktaba ya Notes za Vyuo</title>
-  <script src="https://tailwindcss.com"></script>
-  <script src="https://jsdelivr.net"></script>
+  <script src="https://unpkg.com"></script>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: #f3f4f6; color: #1f2937; }
+    header { background: linear-gradient(90deg, #047857, #15803d, #b91c1c); color: #fff; padding: 16px; position: sticky; top: 0; z-index: 10; box-shadow: 0 2px 6px rgba(0,0,0,0.15); }
+    .nav-wrap { max-width: 900px; margin: auto; display: flex; justify-content: space-between; align-items: center; }
+    .brand h1 { font-size: 24px; font-weight: 800; letter-spacing: 1px; }
+    .brand p { font-size: 12px; color: #d1fae5; }
+    .btn-top { background: #fff; color: #065f46; border: none; padding: 10px 16px; border-radius: 8px; font-weight: 700; cursor: pointer; }
+    main { max-width: 900px; margin: 20px auto; padding: 0 16px; }
+    .search-box { background: #fff; padding: 14px; border-radius: 12px; display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 20px; box-shadow: 0 1px 4px rgba(0,0,0,0.08); }
+    .search-box input, .search-box select { padding: 10px 12px; border: 1px solid #d1d5db; border-radius: 8px; font-size: 15px; }
+    .search-box input { flex: 1; min-width: 200px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 16px; }
+    .card { background: #fff; padding: 18px; border-radius: 12px; border-left: 5px solid #047857; box-shadow: 0 2px 5px rgba(0,0,0,0.06); display: flex; flex-direction: column; justify-content: space-between; }
+    .badge { display: inline-block; background: #fee2e2; color: #991b1b; font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 6px; margin-bottom: 8px; width: fit-content; }
+    .card h3 { font-size: 17px; margin-bottom: 14px; color: #111827; }
+    .btn-dl { display: block; text-align: center; background: #047857; color: #fff; text-decoration: none; padding: 10px; border-radius: 8px; font-weight: 600; font-size: 14px; }
+    .btn-dl:hover { background: #065f46; }
+    .status { text-align: center; color: #6b7280; grid-column: 1 / -1; padding: 40px 10px; }
+    .modal { position: fixed; inset: 0; background: rgba(0,0,0,0.55); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 50; }
+    .modal.active { display: flex; }
+    .modal-box { background: #fff; width: 100%; max-width: 420px; padding: 22px; border-radius: 14px; border-top: 5px solid #047857; }
+    .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+    .close-btn { background: none; border: none; font-size: 26px; color: #dc2626; cursor: pointer; font-weight: bold; }
+    .field { margin-bottom: 14px; }
+    .field label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 5px; color: #374151; }
+    .field input, .field select { width: 100%; padding: 10px; border: 1px solid #d1d5db; border-radius: 8px; font-size: 14px; }
+    .btn-submit { width: 100%; background: #047857; color: #fff; border: none; padding: 12px; border-radius: 8px; font-size: 15px; font-weight: 700; cursor: pointer; }
+    .btn-submit:disabled { background: #9ca3af; }
+  </style>
 </head>
-<body class="bg-gray-50 text-gray-800 font-sans">
+<body>
 
-  <!-- Header -->
-  <header class="bg-gradient-to-r from-emerald-700 via-green-700 to-red-700 text-white shadow-md sticky top-0 z-10">
-    <div class="max-w-4xl mx-auto px-4 py-4 flex justify-between items-center">
-      <div>
-        <h1 class="text-2xl font-extrabold tracking-wide">GOZA</h1>
-        <p class="text-xs text-emerald-100">Notes na Past Papers za Vyuo</p>
+  <header>
+    <div class="nav-wrap">
+      <div class="brand">
+        <h1>GOZA</h1>
+        <p>Notes na Past Papers za Vyuo</p>
       </div>
-      <button onclick="funguaModal()" class="bg-white text-emerald-800 font-bold px-4 py-2 rounded-lg shadow hover:bg-emerald-50 transition">
-        + Pakia Notes
-      </button>
+      <button class="btn-top" onclick="funguaModal()">+ Pakia Notes</button>
     </div>
   </header>
 
-  <!-- Sehemu ya Kutafuta -->
-  <main class="max-w-4xl mx-auto px-4 py-6">
-    <div class="bg-white p-4 rounded-xl shadow-sm border border-gray-100 mb-6 flex flex-col sm:flex-row gap-3">
-      <input type="text" id="tafutaInput" onkeyup="chujaNotes()" placeholder="Tafuta jina la somo au mada..." class="flex-1 border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-emerald-600">
-      <select id="chujaChuo" onchange="chujaNotes()" class="border border-gray-300 rounded-lg px-4 py-2 bg-white focus:outline-none focus:ring-2 focus:ring-emerald-600">
+  <main>
+    <div class="search-box">
+      <input type="text" id="tafutaInput" onkeyup="chujaNotes()" placeholder="Tafuta jina la somo au mada...">
+      <select id="chujaChuo" onchange="chujaNotes()">
         <option value="">Vyuo Vyote</option>
         <option value="CBE">CBE</option>
         <option value="UDSM">UDSM</option>
@@ -41,29 +66,27 @@
       </select>
     </div>
 
-    <!-- Orodha ya Notes -->
-    <div id="orodhaNotes" class="grid grid-cols-1 md:grid-cols-2 gap-4">
-      <p id="ujumbeHali" class="text-center text-gray-500 col-span-full py-10">Inapakia notes...</p>
+    <div id="orodhaNotes" class="grid">
+      <p id="ujumbeHali" class="status">Inapakia notes...</p>
     </div>
   </main>
 
-  <!-- Modal ya Kupakia Notes -->
-  <div id="uploadModal" class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center p-4 z-50">
-    <div class="bg-white rounded-xl max-w-md w-full p-6 shadow-xl border-t-4 border-emerald-600">
-      <div class="flex justify-between items-center mb-4">
-        <h2 class="text-xl font-bold text-gray-800">Pakia Notes Mpya</h2>
-        <button onclick="fungaModal()" class="text-red-600 hover:text-red-800 font-bold text-2xl">&times;</button>
+  <div id="uploadModal" class="modal">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h2>Pakia Notes Mpya</h2>
+        <button class="close-btn" onclick="fungaModal()">&times;</button>
       </div>
 
-      <form id="uploadForm" onsubmit="pakiaNotes(event)" class="space-y-4">
-        <div>
-          <label class="block text-sm font-medium text-gray-700 mb-1">Nywila ya Admin (Password)</label>
-          <input type="password" id="adminPass" required placeholder="Ingiza nywila ya kupakia" class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-emerald-600">
+      <form id="uploadForm" onsubmit="pakiaNotes(event)">
+        <div class="field">
+          <label>Nywila ya Admin (Password)</label>
+          <input type="password" id="adminPass" required placeholder="Ingiza nywila ya kupakia">
         </div>
 
-        <div>
-          <label class="block text-sm font-medium text-gray-700 mb-1">Chuo</label>
-          <select id="chuoInput" required class="w-full border border-gray-300 rounded-lg px-3 py-2 bg-white focus:outline-none focus:ring-2 focus:ring-emerald-600">
+        <div class="field">
+          <label>Chuo</label>
+          <select id="chuoInput" required>
             <option value="CBE">CBE</option>
             <option value="UDSM">UDSM</option>
             <option value="UDOM">UDOM</option>
@@ -77,25 +100,24 @@
           </select>
         </div>
 
-        <div>
-          <label class="block text-sm font-medium text-gray-700 mb-1">Jina la Somo / Moduli</label>
-          <input type="text" id="somoInput" required placeholder="Mfano: Bookkeeping ACT04101" class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-emerald-600">
+        <div class="field">
+          <label>Jina la Somo / Moduli</label>
+          <input type="text" id="somoInput" required placeholder="Mfano: Bookkeeping ACT04101">
         </div>
 
-        <div>
-          <label class="block text-sm font-medium text-gray-700 mb-1">Chagua Faili la PDF</label>
-          <input type="file" id="pdfFile" accept="application/pdf" required class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm">
+        <div class="field">
+          <label>Chagua Faili la PDF</label>
+          <input type="file" id="pdfFile" accept="application/pdf" required>
         </div>
 
-        <button type="submit" id="btnPakia" class="w-full bg-emerald-700 text-white font-semibold py-2.5 rounded-lg hover:bg-emerald-800 transition">
-          Pakia Sasa
-        </button>
+        <button type="submit" id="btnPakia" class="btn-submit">Pakia Sasa</button>
       </form>
     </div>
   </div>
 
   <script>
-    const SUPABASE_URL = 'https://supabase.co';
+    const PROJECT_REF = 'ldyvypsvphczljpkekfe';
+    const SUPABASE_URL = 'https://' + PROJECT_REF + '.supabase.co';
     const SUPABASE_KEY = 'sb_publishable_4I-FikUv9GjJ3SdtrlWHbw_atPD6Nf5';
     const ADMIN_PASSWORD = 'goza2026';
 
@@ -103,13 +125,11 @@
     let notesZote = [];
 
     function funguaModal() {
-      document.getElementById('uploadModal').classList.remove('hidden');
-      document.getElementById('uploadModal').classList.add('flex');
+      document.getElementById('uploadModal').classList.add('active');
     }
 
     function fungaModal() {
-      document.getElementById('uploadModal').classList.add('hidden');
-      document.getElementById('uploadModal').classList.remove('flex');
+      document.getElementById('uploadModal').classList.remove('active');
     }
 
     async function letaNotes() {
@@ -131,19 +151,17 @@
     function onyeshaNotes(orodha) {
       const kontena = document.getElementById('orodhaNotes');
       if (orodha.length === 0) {
-        kontena.innerHTML = '<p class="text-center text-gray-500 col-span-full py-10">Hakuna notes bado. Bonyeza + Pakia Notes kuweka za kwanza.</p>';
+        kontena.innerHTML = '<p class="status">Hakuna notes bado. Bonyeza + Pakia Notes kuweka za kwanza.</p>';
         return;
       }
 
       kontena.innerHTML = orodha.map(item => `
-        <div class="bg-white p-5 rounded-xl shadow-sm border-l-4 border-emerald-600 flex flex-col justify-between">
+        <div class="card">
           <div>
-            <span class="inline-block bg-red-100 text-red-800 text-xs font-bold px-2.5 py-0.5 rounded mb-2">${item.chuo}</span>
-            <h3 class="text-lg font-bold text-gray-800 mb-3">${item.somo}</h3>
+            <span class="badge">${item.chuo}</span>
+            <h3>${item.somo}</h3>
           </div>
-          <a href="${item.file_url}" target="_blank" class="inline-block text-center bg-emerald-700 text-white text-sm font-medium py-2 px-4 rounded-lg hover:bg-emerald-800 transition">
-            Fungua / Pakua PDF
-          </a>
+          <a href="${item.file_url}" target="_blank" class="btn-dl">Fungua / Pakua PDF</a>
         </div>
       `).join('');
     }
