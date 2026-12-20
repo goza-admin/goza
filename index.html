@@ -1,156 +1,157 @@
 <!DOCTYPE html>
 <html lang="sw">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>GOZA | Faulu Kirahisi</title>
-  <script src="https://jsdelivr.net"></script>
-  <style>
-    :root { --kijani: #059669; --kijani-giza: #047857; --nyekundu: #dc2626; --giza: #111827; --mwanga: #f9fafb; }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: sans-serif; }
-    body { background: var(--mwanga); color: var(--giza); }
-    header { background: linear-gradient(135deg, var(--kijani-giza), var(--kijani)); color: #fff; padding: 15px 20px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 100; }
-    .logo { font-size: 1.5rem; font-weight: 900; }
-    .logo span { background: var(--nyekundu); padding: 2px 6px; border-radius: 5px; font-size: 0.85rem; margin-left: 4px; }
-    .btn-pakia { background: var(--nyekundu); color: #fff; border: none; padding: 9px 14px; border-radius: 6px; font-weight: bold; cursor: pointer; }
-    .hero { background: var(--giza); color: #fff; padding: 30px 20px; text-align: center; border-bottom: 4px solid var(--nyekundu); }
-    .hero h1 { font-size: 1.6rem; margin-bottom: 8px; }
-    .hero p { color: #d1d5db; font-size: 0.9rem; margin-bottom: 16px; }
-    .search-box { display: flex; max-width: 500px; margin: 0 auto; background: #fff; border-radius: 8px; overflow: hidden; }
-    .search-box input { flex: 1; border: none; padding: 12px; font-size: 0.95rem; outline: none; }
-    .search-box button { background: var(--kijani); color: #fff; border: none; padding: 0 18px; font-weight: bold; }
-    .vyuo { display: flex; gap: 8px; overflow-x: auto; padding: 12px 20px; background: #fff; border-bottom: 1px solid #e5e7eb; }
-    .chuo-tag { background: #ecfdf5; color: var(--kijani-giza); border: 1px solid var(--kijani); padding: 6px 14px; border-radius: 20px; font-size: 0.85rem; font-weight: 600; white-space: nowrap; cursor: pointer; }
-    .chuo-tag.active { background: var(--kijani); color: #fff; }
-    .container { padding: 20px; max-width: 800px; margin: 0 auto; }
-    .section-title { font-size: 1.15rem; margin-bottom: 15px; border-left: 4px solid var(--nyekundu); padding-left: 10px; }
-    .card { background: #fff; border-radius: 10px; padding: 15px; margin-bottom: 14px; border: 1px solid #e5e7eb; }
-    .badge { display: inline-block; background: #fee2e2; color: #b91c1c; font-size: 0.75rem; font-weight: bold; padding: 3px 8px; border-radius: 4px; margin-bottom: 6px; }
-    .card h3 { font-size: 1.05rem; margin-bottom: 4px; }
-    .card p { font-size: 0.85rem; color: #4b5563; margin-bottom: 10px; }
-    .card-footer { display: flex; justify-content: space-between; align-items: center; border-top: 1px solid #f3f4f6; padding-top: 10px; }
-    .price { font-weight: 800; color: var(--kijani-giza); }
-    .btn-nunua { background: var(--kijani); color: #fff; border: none; padding: 8px 15px; border-radius: 6px; font-weight: bold; cursor: pointer; }
-    .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.7); justify-content: center; align-items: center; padding: 16px; z-index: 200; }
-    .modal-content { background: #fff; padding: 20px; border-radius: 12px; width: 100%; max-width: 420px; border-top: 5px solid var(--kijani); max-height: 90vh; overflow-y: auto; }
-    .modal-content h3 { margin-bottom: 12px; text-align: center; }
-    .fg { margin-bottom: 11px; }
-    .fg label { display: block; font-size: 0.82rem; font-weight: bold; margin-bottom: 4px; }
-    .fg input, .fg select, .fg textarea { width: 100%; padding: 10px; border: 1px solid #d1d5db; border-radius: 6px; font-size: 0.95rem; }
-    .modal-btns { display: flex; gap: 10px; margin-top: 14px; }
-    .btn-lipa { flex: 1; background: var(--kijani); color: #fff; border: none; padding: 12px; border-radius: 6px; font-weight: bold; cursor: pointer; }
-    .btn-funga { background: var(--nyekundu); color: #fff; border: none; padding: 12px 15px; border-radius: 6px; font-weight: bold; cursor: pointer; }
-    .msg { text-align: center; padding: 25px; color: #6b7280; font-size: 0.95rem; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GOZA EDU</title>
+<script src="https://jsdelivr.net"></script>
+<style>
+body{font-family:sans-serif;margin:0;background:#f4f4f5;color:#111}
+header{background:#047857;color:#fff;padding:14px 18px;display:flex;justify-content:space-between;align-items:center}
+.btn{background:#dc2626;color:#fff;border:0;padding:9px 14px;border-radius:6px;font-weight:bold;cursor:pointer}
+.btn-g{background:#059669}
+.hero{background:#111827;color:#fff;padding:25px 16px;text-align:center;border-bottom:4px solid #dc2626}
+.hero input{width:90%;max-width:400px;padding:11px;border-radius:6px;border:0;margin-top:10px}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:12px 16px;background:#fff}
+.tab{padding:6px 14px;border:1px solid #059669;border-radius:20px;color:#047857;font-size:14px;cursor:pointer;white-space:nowrap}
+.tab.active{background:#059669;color:#fff}
+.wrap{max-width:700px;margin:16px auto;padding:0 16px}
+.card{background:#fff;padding:15px;border-radius:8px;margin-bottom:12px;border-left:4px solid #059669}
+.tag{background:#fee2e2;color:#b91c1c;padding:2px 8px;border-radius:4px;font-size:12px;font-weight:bold}
+.row{display:flex;justify-content:space-between;align-items:center;margin-top:10px;padding-top:8px;border-top:1px solid #eee}
+.box{display:none;background:#fff;padding:18px;margin:16px auto;max-width:450px;border-radius:10px;border:2px solid #dc2626}
+.box input,.box select,.box textarea{width:100%;padding:10px;margin:6px 0 12px;border:1px solid #ccc;border-radius:6px;box-sizing:border-box}
+</style>
 </head>
 <body>
-  <header>
-    <div class="logo">GOZA<span>EDU</span></div>
-    <button type="button" class="btn-pakia" id="openAdminBtn">+ Pakia Notes</button>
-  </header>
+<header>
+  <b>GOZA <span style="background:#dc2626;padding:2px 6px;border-radius:4px;font-size:12px">EDU</span></b>
+  <button type="button" class="btn" onclick="geuzaForm()">+ Pakia Notes</button>
+</header>
 
-  <section class="hero">
-    <h1>Faulu Kirahisi Kwenye Masomo Yako</h1>
-    <p>Pata Notes, Past Papers na Miongozo ya Vyuo vyote Tanzania.</p>
-    <div class="search-box">
-      <input type="text" id="searchInput" placeholder="Tafuta somo, kozi au chuo...">
-      <button type="button" id="searchBtn">Tafuta</button>
-    </div>
-  </section>
-
-  <div class="vyuo">
-    <div class="chuo-tag active" data-chuo="ALL">Vyote</div>
-    <div class="chuo-tag" data-chuo="CBE">CBE</div>
-    <div class="chuo-tag" data-chuo="SAUT">SAUT</div>
-    <div class="chuo-tag" data-chuo="UDSM">UDSM</div>
-    <div class="chuo-tag" data-chuo="UDOM">UDOM</div>
-    <div class="chuo-tag" data-chuo="VINGINE">Vyuo Vingine</div>
+<div class="box" id="adminBox">
+  <h3 style="color:#dc2626;margin-top:0">Admin: Pakia Notes</h3>
+  <input type="password" id="pass" placeholder="Nenosiri (goza2026)">
+  <select id="chuo"><option>CBE</option><option>SAUT</option><option>UDSM</option><option>UDOM</option><option>VINGINE</option></select>
+  <input type="text" id="somo" placeholder="Jina la Somo (mf. Bookkeeping)">
+  <textarea id="maelezo" rows="2" placeholder="Maelezo mafupi"></textarea>
+  <input type="text" id="bei" value="BURE" placeholder="Bei (mf. BURE au TZS 1,000)">
+  <input type="file" id="pdf" accept=".pdf">
+  <div style="display:flex;gap:10px">
+    <button type="button" class="btn" onclick="geuzaForm()">Funga</button>
+    <button type="button" class="btn btn-g" style="flex:1" id="subBtn" onclick="pakia()">Pakia Sasa</button>
   </div>
+</div>
 
-  <div class="container">
-    <h2 class="section-title">Notes na Past Papers</h2>
-    <div id="notesList"><div class="msg">Inapakia notes...</div></div>
+<div class="box" id="payBox" style="border-color:#059669;text-align:center">
+  <h3 id="pTitle">Lipia Notes</h3>
+  <p id="pPrice" style="color:#059669;font-weight:bold"></p>
+  <input type="tel" id="simu" placeholder="Namba ya M-Pesa / Mixx / Airtel">
+  <div style="display:flex;gap:10px">
+    <button type="button" class="btn" onclick="document.getElementById('payBox').style.display='none'">Ghairi</button>
+    <button type="button" class="btn btn-g" style="flex:1" onclick="lipa()">Lipa Sasa</button>
   </div>
+</div>
 
-  <div class="modal" id="paymentModal">
-    <div class="modal-content" style="text-align:center;">
-      <h3 id="modalTitle">Lipia Notes</h3>
-      <p id="modalPrice" style="color:#059669;font-weight:bold;"></p>
-      <p style="font-size:0.85rem;color:#4b5563;margin-top:8px;">Weka namba yako ya M-Pesa, Mixx by Yas au Airtel Money:</p>
-      <div class="fg" style="margin-top:10px;"><input type="tel" id="phoneNumber" placeholder="Mfano: 0754 000 000"></div>
-      <div class="modal-btns">
-        <button type="button" class="btn-funga" id="closePayBtn">Ghairi</button>
-        <button type="button" class="btn-lipa" id="confirmPayBtn">Lipa Sasa</button>
+<div class="hero">
+  <h2 style="margin:0">Faulu Kirahisi Kwenye Masomo</h2>
+  <input type="text" id="q" onkeyup="chuja()" placeholder="Tafuta somo au chuo...">
+</div>
+
+<div class="tabs">
+  <div class="tab active" onclick="chaguaChuo('ALL',this)">Vyote</div>
+  <div class="tab" onclick="chaguaChuo('CBE',this)">CBE</div>
+  <div class="tab" onclick="chaguaChuo('SAUT',this)">SAUT</div>
+  <div class="tab" onclick="chaguaChuo('UDSM',this)">UDSM</div>
+  <div class="tab" onclick="chaguaChuo('UDOM',this)">UDOM</div>
+</div>
+
+<div class="wrap" id="list"><p style="text-align:center">Inapakia notes...</p></div>
+
+<script>
+const db = supabase.createClient('https://supabase.co','sb_publishable_XHqxdMrJgFla35rW3eEDGw_PMtX4qf3');
+let zote = [], chuoSasa = 'ALL', linkSasa = '';
+
+function geuzaForm(){
+  const b = document.getElementById('adminBox');
+  b.style.display = (b.style.display === 'block') ? 'none' : 'block';
+}
+
+async function pakia(){
+  if(document.getElementById('pass').value.trim() !== 'goza2026') return alert('Weka nenosiri sahihi: goza2026');
+  const somo = document.getElementById('somo').value.trim();
+  const file = document.getElementById('pdf').files[0];
+  if(!somo || !file) return alert('Jaza jina la somo na uchague faili la PDF!');
+  const btn = document.getElementById('subBtn');
+  btn.innerText = 'Inapakia...'; btn.disabled = true;
+
+  const fname = Date.now() + '_' + file.name.replace(/[^a-zA-Z0-9.]/g,'_');
+  const {error: e1} = await db.storage.from('notes-pdfs').upload(fname, file);
+  if(e1){ btn.innerText='Pakia Sasa'; btn.disabled=false; return alert('Hitilafu PDF: ' + e1.message); }
+
+  const url = db.storage.from('notes-pdfs').getPublicUrl(fname).data.publicUrl;
+  const {error: e2} = await db.from('notes').insert([{
+    chuo: document.getElementById('chuo').value,
+    somo: somo,
+    maelezo: document.getElementById('maelezo').value,
+    bei: document.getElementById('bei').value.trim() || 'BURE',
+    pdf_url: url
+  }]);
+  btn.innerText = 'Pakia Sasa'; btn.disabled = false;
+  if(e2) return alert('Hitilafu Database: ' + e2.message);
+  alert('Hongera! Notes zimepakiwa!');
+  geuzaForm();
+  leta();
+}
+
+async function leta(){
+  const {data, error} = await db.from('notes').select('*').order('created_at',{ascending:false});
+  if(error) return document.getElementById('list').innerHTML = '<p>Hitilafu: '+error.message+'</p>';
+  zote = data || [];
+  chuja();
+}
+
+function chaguaChuo(c, el){
+  chuoSasa = c;
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  el.classList.add('active');
+  chuja();
+}
+
+function chuja(){
+  const q = document.getElementById('q').value.toLowerCase();
+  const res = zote.filter(n => (chuoSasa==='ALL' || n.chuo===chuoSasa) && (n.somo.toLowerCase().includes(q) || n.chuo.toLowerCase().includes(q)));
+  const box = document.getElementById('list');
+  if(!res.length) return box.innerHTML = '<p style="text-align:center;color:#666">Hakuna notes bado. Bonyeza <b>+ Pakia Notes</b> juu kulia kuweka za kwanza!</p>';
+  box.innerHTML = res.map(n => `
+    <div class="card">
+      <span class="tag">${n.chuo}</span>
+      <h3 style="margin:6px 0">${n.somo}</h3>
+      <p style="margin:0;font-size:14px;color:#555">${n.maelezo || ''}</p>
+      <div class="row">
+        <b style="color:#047857">${n.bei}</b>
+        <button type="button" class="btn btn-g" onclick="fungua('${n.somo.replace(/'/g,"")}','${n.bei}','${n.pdf_url}')">${n.bei.toUpperCase()==='BURE'?'Pakua Bure':'Lipia & Pakua'}</button>
       </div>
-    </div>
-  </div>
+    </div>`).join('');
+}
 
-  <div class="modal" id="adminModal">
-    <div class="modal-content">
-      <h3 style="color:var(--nyekundu);">Admin: Pakia Notes Mpya</h3>
-      <div class="fg"><label>Nenosiri la Admin:</label><input type="password" id="adminPass" placeholder="Weka: goza2026"></div>
-      <div class="fg"><label>Chagua Chuo:</label><select id="adminChuo"><option value="CBE">CBE</option><option value="SAUT">SAUT</option><option value="UDSM">UDSM</option><option value="UDOM">UDOM</option><option value="VINGINE">Vyuo Vingine</option></select></div>
-      <div class="fg"><label>Jina la Somo / Kozi:</label><input type="text" id="adminSomo" placeholder="Mfano: Bookkeeping (ACT04101)"></div>
-      <div class="fg"><label>Maelezo Mafupi:</label><textarea id="adminMaelezo" rows="2" placeholder="Topic 1-4 na Past Papers"></textarea></div>
-      <div class="fg"><label>Bei (Andika BURE au TZS 1,000):</label><input type="text" id="adminBei" value="TZS 1,000"></div>
-      <div class="fg"><label>Chagua Faili la PDF:</label><input type="file" id="adminPdf" accept=".pdf"></div>
-      <div class="modal-btns">
-        <button type="button" class="btn-funga" id="closeAdminBtn">Funga</button>
-        <button type="button" class="btn-lipa" id="btnSubmitUpload">Pakia Sasa</button>
-      </div>
-    </div>
-  </div>
+function fungua(s, b, u){
+  if(b.toUpperCase()==='BURE') return window.open(u,'_blank');
+  linkSasa = u;
+  document.getElementById('pTitle').innerText = s;
+  document.getElementById('pPrice').innerText = b;
+  document.getElementById('payBox').style.display = 'block';
+  window.scrollTo(0,0);
+}
 
-  <script>
-    const SUPABASE_URL = 'https://supabase.co';
-    const SUPABASE_KEY = 'sb_publishable_XHqxdMrJgFla35rW3eEDGw_PMtX4qf3';
-    const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+function lipa(){
+  if(document.getElementById('simu').value.length < 9) return alert('Weka namba sahihi ya simu');
+  alert('Malipo yamethibitishwa (Majaribio)! Faili linafunguka...');
+  document.getElementById('payBox').style.display = 'none';
+  window.open(linkSasa,'_blank');
+}
 
-    let notesZote = [];
-    let pdfYaSasa = '';
-
-    document.getElementById('openAdminBtn').onclick = () => { document.getElementById('adminModal').style.display = 'flex'; };
-    document.getElementById('closeAdminBtn').onclick = () => { document.getElementById('adminModal').style.display = 'none'; };
-    document.getElementById('closePayBtn').onclick = () => { document.getElementById('paymentModal').style.display = 'none'; };
-
-    async function letaNotes() {
-      const box = document.getElementById('notesList');
-      const { data, error } = await db.from('notes').select('*').order('created_at', { ascending: false });
-      if (error) { box.innerHTML = '<div class="msg">Hitilafu: ' + error.message + '</div>'; return; }
-      if (!data || data.length === 0) {
-        box.innerHTML = '<div class="msg">Bado hakuna notes. Bonyeza <b>+ Pakia Notes</b> juu kulia kupakia za kwanza!</div>';
-        return;
-      }
-      notesZote = data;
-      onyeshaNotes(notesZote);
-    }
-
-    function onyeshaNotes(list) {
-      const box = document.getElementById('notesList');
-      box.innerHTML = '';
-      list.forEach(item => {
-        const div = document.createElement('div');
-        div.className = 'card';
-        const isFree = item.bei.toUpperCase() === 'BURE';
-        div.innerHTML = `<span class="badge">${item.chuo}</span><h3>${item.somo}</h3><p>${item.maelezo || ''}</p><div class="card-footer"><span class="price">${item.bei}</span><button type="button" class="btn-nunua">${isFree ? 'Pakua Bure' : 'Lipia & Pakua'}</button></div>`;
-        div.querySelector('button').onclick = () => {
-          if (isFree) { window.open(item.pdf_url, '_blank'); return; }
-          pdfYaSasa = item.pdf_url;
-          document.getElementById('modalTitle').innerText = item.somo;
-          document.getElementById('modalPrice').innerText = 'Kiasi: ' + item.bei;
-          document.getElementById('paymentModal').style.display = 'flex';
-        };
-        box.appendChild(div);
-      });
-    }
-
-    document.getElementById('searchInput').onkeyup = () => {
-      const q = document.getElementById('searchInput').value.toLowerCase();
-      onyeshaNotes(notesZote.filter(n => n.somo.toLowerCase().includes(q) || n.chuo.toLowerCase().includes(q)));
-    };
-
-    document.querySelectorAll('.chuo-tag').forEach(tag => {
-      tag.onclick = () => {
-        document.querySelectorAll('.chuo-tag').forEach(t => t.classList.remove('active'));
-        tag.classList.add('active');
-        const c = tag.getAttribute('data-chuo');
+leta();
+</script>
+</body>
+</html>
