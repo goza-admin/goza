@@ -4,7 +4,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>GOZA EDU</title>
-<script src="https://unpkg.com"></script>
 <style>
 body{font-family:sans-serif;margin:0;background:#f4f4f5;color:#111}
 header{background:#047857;color:#fff;padding:14px 18px;display:flex;justify-content:space-between;align-items:center}
@@ -66,20 +65,25 @@ header{background:#047857;color:#fff;padding:14px 18px;display:flex;justify-cont
   <div class="tab" onclick="chaguaChuo('UDOM',this)">UDOM</div>
 </div>
 
-<div class="wrap" id="list"><p style="text-align:center">Inapakia notes...</p></div>
+<div class="wrap" id="list"><p style="text-align:center">Inaunganisha na mfumo...</p></div>
 
 <script>
 var db = null;
 var zote = [], chuoSasa = 'ALL', linkSasa = '';
-var sbHost = 'kuiyxdtvqrwzrytlnlrz';
-var sbUrl = 'https://' + sbHost + '.supabase.co';
+var sbUrl = 'https://' + 'kuiyxdtvqrwzrytlnlrz' + '.supabase.co';
 var sbKey = 'sb_publishable_XHqxdMrJgFla35rW3eEDGw_PMtX4qf3';
 
-function pataDb() {
-  if (!db && window.supabase) {
+function anzaMfumo() {
+  var s = document.createElement('script');
+  s.src = 'https://' + 'cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js';
+  s.onload = function() {
     db = window.supabase.createClient(sbUrl, sbKey);
-  }
-  return db;
+    leta();
+  };
+  s.onerror = function() {
+    document.getElementById('list').innerHTML = '<p style="text-align:center;color:red">Imeshindwa kupakia mfumo. Angalia intaneti yako kisha refresh.</p>';
+  };
+  document.head.appendChild(s);
 }
 
 function geuzaForm(){
@@ -88,8 +92,7 @@ function geuzaForm(){
 }
 
 async function pakia(){
-  var client = pataDb();
-  if(!client) return alert('Mtandao wa Supabase haujapakia. Hakikisha una intaneti kisha refresh.');
+  if(!db) return alert('Subiri sekunde chache mfumo unamalizia kupakia, kisha bonyeza tena.');
   if(document.getElementById('pass').value.trim() !== 'goza2026') return alert('Weka nenosiri sahihi: goza2026');
   var somo = document.getElementById('somo').value.trim();
   var file = document.getElementById('pdf').files[0];
@@ -99,11 +102,11 @@ async function pakia(){
 
   try {
     var fname = Date.now() + '_' + file.name.replace(/[^a-zA-Z0-9.]/g,'_');
-    var res1 = await client.storage.from('notes-pdfs').upload(fname, file);
+    var res1 = await db.storage.from('notes-pdfs').upload(fname, file);
     if(res1.error){ btn.innerText='Pakia Sasa'; btn.disabled=false; return alert('Hitilafu PDF: ' + res1.error.message); }
 
-    var url = client.storage.from('notes-pdfs').getPublicUrl(fname).data.publicUrl;
-    var res2 = await client.from('notes').insert([{
+    var url = db.storage.from('notes-pdfs').getPublicUrl(fname).data.publicUrl;
+    var res2 = await db.from('notes').insert([{
       chuo: document.getElementById('chuo').value,
       somo: somo,
       maelezo: document.getElementById('maelezo').value,
@@ -122,9 +125,7 @@ async function pakia(){
 }
 
 async function leta(){
-  var client = pataDb();
-  if(!client) return document.getElementById('list').innerHTML = '<p style="text-align:center">Imeshindwa kuunganisha. Refresh ukurasa.</p>';
-  var res = await client.from('notes').select('*').order('created_at',{ascending:false});
+  var res = await db.from('notes').select('*').order('created_at',{ascending:false});
   if(res.error) return document.getElementById('list').innerHTML = '<p>Hitilafu: '+res.error.message+'</p>';
   zote = res.data || [];
   chuja();
@@ -171,7 +172,7 @@ function lipa(){
   window.open(linkSasa,'_blank');
 }
 
-leta();
+anzaMfumo();
 </script>
 </body>
 </html>
