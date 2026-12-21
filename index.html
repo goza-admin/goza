@@ -62,21 +62,22 @@
     </div>
   </div>
   <script>
-    const URL = 'https://' + 'ldyvypsvphczljpkekfe.supabase.co';
+    const BASE = 'https://' + 'ldyvypsvphczljpkekfe.supabase.co';
     const KEY = 'sb_publishable_4I-FikUv9GjJ3SdtrlWHbw_atPD6Nf5';
-    let sb = null, zote = [];
+    const HDR = { 'apikey': KEY, 'Authorization': 'Bearer ' + KEY };
+    let zote = [];
     const modal = s => document.getElementById('m').classList.toggle('active', !!s);
 
-    const sc = document.createElement('script');
-    sc.src = 'https://' + 'https://unpkg.com' + '@supabase/supabase-js@2';
-    sc.onload = () => { sb = window.supabase.createClient(URL, KEY); leta(); };
-    sc.onerror = () => document.getElementById('hali').textContent = 'Imeshindwa kuunganisha Supabase.';
-    document.head.appendChild(sc);
-
     async function leta() {
-      const { data, error } = await sb.from('notes').select('*').order('created_at', { ascending: false });
-      if (error) return document.getElementById('hali').textContent = 'Hitilafu: ' + error.message;
-      zote = data || []; onyesha(zote);
+      try {
+        const res = await fetch(BASE + '/rest/v1/notes?select=*&order=created_at.desc', { headers: HDR });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.message || 'Hitilafu ya kusoma database');
+        zote = Array.isArray(data) ? data : [];
+        onyesha(zote);
+      } catch (e) {
+        document.getElementById('hali').textContent = 'Hitilafu: ' + e.message;
+      }
     }
     function onyesha(arr) {
       const el = document.getElementById('list');
@@ -88,21 +89,30 @@
     }
     async function pakia(e) {
       e.preventDefault();
-      if (!sb) return alert('Subiri sekunde 2 mfumo uunganishe kisha ubonyeze tena.');
       if (document.getElementById('pass').value !== 'goza2026') return alert('Nywila si sahihi!');
       const f = document.getElementById('pdf').files[0], btn = document.getElementById('btn');
       btn.disabled = true; btn.textContent = 'Inapakia PDF...';
       try {
         const path = Date.now() + '_' + f.name.replace(/[^a-zA-Z0-9._-]/g, '_');
-        const { error: e1 } = await sb.storage.from('notes').upload(path, f, { contentType: 'application/pdf' });
-        if (e1) throw e1;
-        const { data: u } = sb.storage.from('notes').getPublicUrl(path);
-        const { error: e2 } = await sb.from('notes').insert([{ chuo: document.getElementById('chuo').value, somo: document.getElementById('somo').value, file_url: u.publicUrl }]);
-        if (e2) throw e2;
+        const up = await fetch(BASE + '/storage/v1/object/notes/' + path, {
+          method: 'POST',
+          headers: { ...HDR, 'Content-Type': 'application/pdf', 'x-upsert': 'true' },
+          body: f
+        });
+        if (!up.ok) { const err = await up.json(); throw new Error(err.message || 'Imeshindwa kupakia PDF'); }
+        const fileUrl = BASE + '/storage/v1/object/public/notes/' + path;
+        const db = await fetch(BASE + '/rest/v1/notes', {
+          method: 'POST',
+          headers: { ...HDR, 'Content-Type': 'application/json', 'Prefer': 'return=minimal' },
+          body: JSON.stringify({ chuo: document.getElementById('chuo').value, somo: document.getElementById('somo').value, file_url: fileUrl })
+        });
+        if (!db.ok) { const err = await db.json(); throw new Error(err.message || 'Imeshindwa kuhifadhi taarifa'); }
         alert('Hongera! Notes zimepakiwa!'); document.getElementById('frm').reset(); modal(0); leta();
       } catch (err) { alert('Hitilafu: ' + err.message); }
       finally { btn.disabled = false; btn.textContent = 'Pakia Sasa'; }
     }
+    leta();
   </script>
 </body>
 </html>
+
