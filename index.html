@@ -4,7 +4,6 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>GOZA - Maktaba ya Notes</title>
-  <script src="https://unpkg.com"></script>
   <style>
     *{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,sans-serif}
     body{background:#f3f4f6;color:#1f2937}
@@ -68,14 +67,11 @@
     let sb = null, zote = [];
     const modal = s => document.getElementById('m').classList.toggle('active', !!s);
 
-    function anza() {
-      if (!window.supabase) {
-        document.getElementById('hali').textContent = 'Imeshindwa kupakia mfumo wa Supabase. Kagua mtandao wako kisha u-refresh.';
-        return;
-      }
-      sb = window.supabase.createClient(URL, KEY);
-      leta();
-    }
+    const sc = document.createElement('script');
+    sc.src = 'https://' + 'https://unpkg.com' + '@supabase/supabase-js@2';
+    sc.onload = () => { sb = window.supabase.createClient(URL, KEY); leta(); };
+    sc.onerror = () => document.getElementById('hali').textContent = 'Imeshindwa kuunganisha Supabase.';
+    document.head.appendChild(sc);
 
     async function leta() {
       const { data, error } = await sb.from('notes').select('*').order('created_at', { ascending: false });
@@ -92,7 +88,7 @@
     }
     async function pakia(e) {
       e.preventDefault();
-      if (!sb) return alert('Mfumo wa Supabase haujaunganishwa. Hakikisha una mtandao kisha u-refresh ukurasa.');
+      if (!sb) return alert('Subiri sekunde 2 mfumo uunganishe kisha ubonyeze tena.');
       if (document.getElementById('pass').value !== 'goza2026') return alert('Nywila si sahihi!');
       const f = document.getElementById('pdf').files[0], btn = document.getElementById('btn');
       btn.disabled = true; btn.textContent = 'Inapakia PDF...';
@@ -107,7 +103,6 @@
       } catch (err) { alert('Hitilafu: ' + err.message); }
       finally { btn.disabled = false; btn.textContent = 'Pakia Sasa'; }
     }
-    anza();
   </script>
 </body>
 </html>
