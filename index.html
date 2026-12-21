@@ -37,8 +37,9 @@
     .field input,.field select{width:100%;padding:9px;border:1px solid #d1d5db;border-radius:8px;font-size:14px}
     .btn-sub{width:100%;background:#047857;color:#fff;border:none;padding:11px;border-radius:8px;font-size:15px;font-weight:700;cursor:pointer}
     .btn-sub:disabled{background:#9ca3af}
-    .pbox{background:#f0fdf4;border:1px solid #86efac;padding:11px;border-radius:10px;margin-bottom:12px;font-size:13px;line-height:1.5}
-    .btn-wa{display:block;text-align:center;background:#16a34a;color:#fff;text-decoration:none;padding:10px;border-radius:8px;font-weight:700;margin-bottom:12px;font-size:14px}
+    .pbox{background:#f0fdf4;border:1px solid #86efac;padding:11px;border-radius:10px;margin-bottom:10px;font-size:13px;line-height:1.5}
+    .btn-wa,.btn-sms{display:block;text-align:center;color:#fff;text-decoration:none;padding:10px;border-radius:8px;font-weight:700;margin-bottom:8px;font-size:14px}
+    .btn-wa{background:#16a34a}.btn-sms{background:#1d4ed8}
   </style>
 </head>
 <body>
@@ -64,7 +65,6 @@
     </div>
     <div id="list" class="grid"><p id="hali" class="status">Inapakia...</p></div>
   </main>
-
   <div id="mUp" class="modal">
     <div class="box">
       <div class="m-head"><h3>Pakia Faili Jipya</h3><button class="close" onclick="mod('mUp',0)">&times;</button></div>
@@ -86,10 +86,11 @@
         <p><strong id="pSomo"></strong> — <strong id="pBei" style="color:#b91c1c"></strong></p>
         <hr style="margin:6px 0;border-color:#bbf7d0">
         <p>1. Tuma pesa kwenda: <strong style="font-size:15px">0670 248 309</strong><br>Jina: <strong>HAMAD HAMAD</strong></p>
-        <p style="margin-top:5px">2. Tuma ujumbe WhatsApp upate <strong>Code</strong>:</p>
+        <p style="margin-top:5px">2. Tuma ujumbe (WhatsApp au SMS ya kawaida) au piga simu upate <strong>Code</strong>:</p>
       </div>
       <a id="wa" href="#" target="_blank" class="btn-wa">Tuma Ujumbe WhatsApp</a>
-      <div class="field"><label>3. Ingiza Code uliyopewa:</label><input type="text" id="cIn" placeholder="Mfano: GZ-1234" style="text-transform:uppercase"></div>
+      <a id="sms" href="#" class="btn-sms">Tuma SMS ya Kawaida (Bila MB)</a>
+      <div class="field" style="margin-top:10px"><label>3. Ingiza Code uliyopewa:</label><input type="text" id="cIn" placeholder="Mfano: GZ-1234" style="text-transform:uppercase"></div>
       <button onclick="hakiki()" class="btn-sub">Fungua PDF Sasa</button>
     </div>
   </div>
@@ -129,6 +130,7 @@
       document.getElementById('pBei').textContent='TZS '+Number(sasa.bei).toLocaleString();
       const t=encodeURIComponent(`Habari Hamad, nimelipia TZS ${sasa.bei} kwa ${sasa.aina||'Notes'}: ${sasa.somo} (${sasa.chuo}). Naomba Code.`);
       document.getElementById('wa').href='https://'+'wa.me/255670248309?text='+t;
+      document.getElementById('sms').href='sms:+255670248309?body='+t;
       document.getElementById('cIn').value='';mod('mPay',1);
     }
     function hakiki(){
@@ -157,4 +159,3 @@
   </script>
 </body>
 </html>
-
