@@ -4,8 +4,6 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>GOZA - Maktaba ya Notes za Vyuo</title>
-  <script src="https://jsdelivr.net"></script>
-
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
     body { background: #f3f4f6; color: #1f2937; }
@@ -122,8 +120,21 @@
     const SUPABASE_KEY = 'sb_publishable_4I-FikUv9GjJ3SdtrlWHbw_atPD6Nf5';
     const ADMIN_PASSWORD = 'goza2026';
 
-    const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+    let supabaseClient = null;
     let notesZote = [];
+
+    function anzaProgramu() {
+      const sdk = document.createElement('script');
+      sdk.src = 'https://' + 'cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js';
+      sdk.onload = function() {
+        supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+        letaNotes();
+      };
+      sdk.onerror = function() {
+        document.getElementById('ujumbeHali').textContent = 'Imeshindwa kupakia mfumo wa Supabase. Kagua mtandao wako.';
+      };
+      document.head.appendChild(sdk);
+    }
 
     function funguaModal() {
       document.getElementById('uploadModal').classList.add('active');
@@ -182,6 +193,11 @@
 
     async function pakiaNotes(e) {
       e.preventDefault();
+      if (!supabaseClient) {
+        alert('Mfumo bado unajipakia, jaribu tena baada ya sekunde 2.');
+        return;
+      }
+
       const pass = document.getElementById('adminPass').value;
       if (pass !== ADMIN_PASSWORD) {
         alert('Nywila si sahihi!');
@@ -220,18 +236,3 @@
 
         alert('Hongera! Notes zimepakiwa!');
         document.getElementById('uploadForm').reset();
-        fungaModal();
-        letaNotes();
-
-      } catch (err) {
-        alert('Hitilafu: ' + err.message);
-      } finally {
-        btn.disabled = false;
-        btn.textContent = 'Pakia Sasa';
-      }
-    }
-
-    letaNotes();
-  </script>
-</body>
-</html>
