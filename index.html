@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>GOZA - Maktaba ya Notes</title>
+  <title>GOZA - Notes na Past Papers</title>
   <style>
     *{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,sans-serif}
     body{background:#f3f4f6;color:#1f2937}
@@ -14,23 +14,26 @@
     main{max-width:900px;margin:18px auto;padding:0 14px}
     .search{background:#fff;padding:12px;border-radius:12px;display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px;box-shadow:0 1px 4px rgba(0,0,0,.08)}
     .search input,.search select{padding:10px;border:1px solid #d1d5db;border-radius:8px;font-size:14px}
-    .search input{flex:1;min-width:190px}
+    .search input{flex:1;min-width:170px}
     .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(265px,1fr));gap:14px}
     .card{background:#fff;padding:16px;border-radius:12px;border-left:5px solid #047857;box-shadow:0 2px 5px rgba(0,0,0,.06);display:flex;flex-direction:column;justify-content:space-between}
-    .top{display:flex;justify-content:space-between;margin-bottom:8px}
-    .badge{background:#fee2e2;color:#991b1b;font-size:11px;font-weight:700;padding:3px 9px;border-radius:6px}
-    .price{background:#d1fae5;color:#065f46;font-size:11px;font-weight:800;padding:3px 9px;border-radius:6px}
+    .top{display:flex;justify-content:space-between;align-items:center;gap:4px;margin-bottom:8px;flex-wrap:wrap}
+    .badge{background:#fee2e2;color:#991b1b;font-size:11px;font-weight:700;padding:3px 8px;border-radius:6px}
+    .type{background:#e0e7ff;color:#1e40af;font-size:11px;font-weight:700;padding:3px 8px;border-radius:6px}
+    .price{background:#d1fae5;color:#065f46;font-size:11px;font-weight:800;padding:3px 8px;border-radius:6px}
     .card h3{font-size:16px;margin-bottom:12px}
     .btn-dl,.btn-pay{display:block;width:100%;text-align:center;border:none;color:#fff;text-decoration:none;padding:10px;border-radius:8px;font-weight:700;font-size:14px;cursor:pointer}
     .btn-dl{background:#047857}.btn-pay{background:#b91c1c}
-    .adm{margin-top:8px;font-size:12px;background:#fef3c7;color:#92400e;padding:5px;border-radius:6px;text-align:center;font-weight:700}
+    .adm-bar{margin-top:8px;display:flex;gap:6px;align-items:center}
+    .adm{flex:1;font-size:11px;background:#fef3c7;color:#92400e;padding:6px;border-radius:6px;text-align:center;font-weight:700}
+    .btn-del{background:#dc2626;color:#fff;border:none;padding:6px 10px;border-radius:6px;font-size:11px;font-weight:700;cursor:pointer}
     .status{text-align:center;color:#6b7280;grid-column:1/-1;padding:40px 10px}
     .modal{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;align-items:center;justify-content:center;padding:14px;z-index:50}
     .modal.active{display:flex}
     .box{background:#fff;width:100%;max-width:410px;padding:20px;border-radius:14px;border-top:5px solid #047857;max-height:92vh;overflow-y:auto}
     .m-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
     .close{background:none;border:none;font-size:25px;color:#dc2626;cursor:pointer;font-weight:bold}
-    .field{margin-bottom:11px}.field label{display:block;font-size:13px;font-weight:600;margin-bottom:4px}
+    .field{margin-bottom:10px}.field label{display:block;font-size:13px;font-weight:600;margin-bottom:4px}
     .field input,.field select{width:100%;padding:9px;border:1px solid #d1d5db;border-radius:8px;font-size:14px}
     .btn-sub{width:100%;background:#047857;color:#fff;border:none;padding:11px;border-radius:8px;font-size:15px;font-weight:700;cursor:pointer}
     .btn-sub:disabled{background:#9ca3af}
@@ -51,18 +54,23 @@
   <main>
     <div class="search">
       <input type="text" id="q" onkeyup="chuja()" placeholder="Tafuta jina la somo...">
+      <select id="fAina" onchange="chuja()">
+        <option value="">Notes & Past Papers</option><option value="Notes">Notes Pekee</option><option value="Past Paper">Past Papers Pekee</option>
+      </select>
       <select id="fChuo" onchange="chuja()">
         <option value="">Vyuo Vyote</option><option>CBE</option><option>UDSM</option><option>UDOM</option>
         <option>IFM</option><option>TIA</option><option>SAUT</option><option>MUST</option><option>ARDHI</option><option>MZUMBE</option><option>Vyuo Vingine</option>
       </select>
     </div>
-    <div id="list" class="grid"><p id="hali" class="status">Inapakia notes...</p></div>
+    <div id="list" class="grid"><p id="hali" class="status">Inapakia...</p></div>
   </main>
+
   <div id="mUp" class="modal">
     <div class="box">
-      <div class="m-head"><h3>Pakia Notes Mpya</h3><button class="close" onclick="mod('mUp',0)">&times;</button></div>
+      <div class="m-head"><h3>Pakia Faili Jipya</h3><button class="close" onclick="mod('mUp',0)">&times;</button></div>
       <form id="frm" onsubmit="pakia(event)">
         <div class="field"><label>Nywila ya Admin</label><input type="password" id="pass" required placeholder="Ingiza nywila"></div>
+        <div class="field"><label>Aina ya Faili</label><select id="aina"><option value="Notes">Notes</option><option value="Past Paper">Past Paper</option></select></div>
         <div class="field"><label>Chuo</label><select id="chuo"><option>CBE</option><option>UDSM</option><option>UDOM</option><option>IFM</option><option>TIA</option><option>SAUT</option><option>MUST</option><option>ARDHI</option><option>MZUMBE</option><option>Vyuo Vingine</option></select></div>
         <div class="field"><label>Jina la Somo</label><input type="text" id="somo" required placeholder="Mfano: Bookkeeping ACT04101"></div>
         <div class="field"><label>Bei (TZS) — Weka 0 kama ni BURE</label><input type="number" id="bei" value="1000" min="0" required></div>
@@ -73,7 +81,7 @@
   </div>
   <div id="mPay" class="modal">
     <div class="box">
-      <div class="m-head"><h3>Fungua Notes Hizi</h3><button class="close" onclick="mod('mPay',0)">&times;</button></div>
+      <div class="m-head"><h3>Fungua Faili Hili</h3><button class="close" onclick="mod('mPay',0)">&times;</button></div>
       <div class="pbox">
         <p><strong id="pSomo"></strong> — <strong id="pBei" style="color:#b91c1c"></strong></p>
         <hr style="margin:6px 0;border-color:#bbf7d0">
@@ -100,28 +108,33 @@
     }
     function onyesha(arr){
       const el=document.getElementById('list');
-      if(!arr.length){el.innerHTML='<p class="status">Hakuna notes bado. Bonyeza + Pakia.</p>';return}
+      if(!arr.length){el.innerHTML='<p class="status">Hakuna faili bado. Bonyeza + Pakia.</p>';return}
       el.innerHTML=arr.map(i=>{
         const b=Number(i.bei||0),ok=b===0||localStorage.getItem('p_'+i.id);
-        return `<div class="card"><div><div class="top"><span class="badge">${i.chuo}</span><span class="price">${b===0?'BURE':'TZS '+b.toLocaleString()}</span></div><h3>${i.somo}</h3></div>${ok?`<a href="${i.file_url}" target="_blank" class="btn-dl">Fungua / Pakua PDF</a>`:`<button class="btn-pay" onclick="lipa(${i.id})">Lipia TZS ${b.toLocaleString()}</button>`}${isAdm&&b>0?`<div class="adm">Code: ${i.code||'GOZA100'}</div>`:''}</div>`;
+        return `<div class="card"><div><div class="top"><span class="badge">${i.chuo}</span><span class="type">${i.aina||'Notes'}</span><span class="price">${b===0?'BURE':'TZS '+b.toLocaleString()}</span></div><h3>${i.somo}</h3></div>${ok?`<a href="${i.file_url}" target="_blank" class="btn-dl">Fungua / Pakua PDF</a>`:`<button class="btn-pay" onclick="lipa(${i.id})">Lipia TZS ${b.toLocaleString()}</button>`}${isAdm?`<div class="adm-bar"><div class="adm">${b>0?'Code: '+(i.code||'GOZA100'):'BURE'}</div><button class="btn-del" onclick="futa(${i.id})">Futa</button></div>`:''}</div>`;
       }).join('');
     }
     function chuja(){
-      const q=document.getElementById('q').value.toLowerCase(),c=document.getElementById('fChuo').value;
-      onyesha(zote.filter(i=>i.somo.toLowerCase().includes(q)&&(!c||i.chuo===c)));
+      const q=document.getElementById('q').value.toLowerCase(),c=document.getElementById('fChuo').value,a=document.getElementById('fAina').value;
+      onyesha(zote.filter(i=>i.somo.toLowerCase().includes(q)&&(!c||i.chuo===c)&&(!a||(i.aina||'Notes')===a)));
+    }
+    async function futa(id){
+      if(!confirm('Una uhakika unataka kufuta faili hili?'))return;
+      const r=await fetch(BASE+'/rest/v1/notes?id=eq.'+id,{method:'DELETE',headers:HDR});
+      if(r.ok){alert('Imefutwa!');leta()}else alert('Imeshindwa kufuta!');
     }
     function lipa(id){
       sasa=zote.find(x=>x.id===id);
       document.getElementById('pSomo').textContent=sasa.somo+' ('+sasa.chuo+')';
       document.getElementById('pBei').textContent='TZS '+Number(sasa.bei).toLocaleString();
-      const t=encodeURIComponent(`Habari Hamad, nimelipia TZS ${sasa.bei} kwa notes: ${sasa.somo} (${sasa.chuo}). Naomba Code.`);
+      const t=encodeURIComponent(`Habari Hamad, nimelipia TZS ${sasa.bei} kwa ${sasa.aina||'Notes'}: ${sasa.somo} (${sasa.chuo}). Naomba Code.`);
       document.getElementById('wa').href='https://'+'wa.me/255670248309?text='+t;
       document.getElementById('cIn').value='';mod('mPay',1);
     }
     function hakiki(){
       const c=document.getElementById('cIn').value.trim().toUpperCase();
       if(c&&c===String(sasa.code||'GOZA100').toUpperCase()){
-        localStorage.setItem('p_'+sasa.id,'1');alert('Notes zimefunguliwa!');mod('mPay',0);onyesha(zote);window.open(sasa.file_url,'_blank');
+        localStorage.setItem('p_'+sasa.id,'1');alert('Imefunguliwa!');mod('mPay',0);onyesha(zote);window.open(sasa.file_url,'_blank');
       }else alert('Code si sahihi!');
     }
     async function pakia(e){
@@ -134,9 +147,9 @@
         const up=await fetch(BASE+'/storage/v1/object/notes/'+p,{method:'POST',headers:{...HDR,'Content-Type':'application/pdf','x-upsert':'true'},body:f});
         if(!up.ok)throw new Error('Imeshindwa kupakia PDF');
         const code='GZ-'+Math.floor(1000+Math.random()*9000),bei=Number(document.getElementById('bei').value||0);
-        const db=await fetch(BASE+'/rest/v1/notes',{method:'POST',headers:{...HDR,'Content-Type':'application/json','Prefer':'return=minimal'},body:JSON.stringify({chuo:document.getElementById('chuo').value,somo:document.getElementById('somo').value,file_url:BASE+'/storage/v1/object/public/notes/'+p,bei:bei,code:code})});
+        const db=await fetch(BASE+'/rest/v1/notes',{method:'POST',headers:{...HDR,'Content-Type':'application/json','Prefer':'return=minimal'},body:JSON.stringify({aina:document.getElementById('aina').value,chuo:document.getElementById('chuo').value,somo:document.getElementById('somo').value,file_url:BASE+'/storage/v1/object/public/notes/'+p,bei:bei,code:code})});
         if(!db.ok)throw new Error('Imeshindwa kuhifadhi');
-        alert(bei>0?'Imepakiwa! Code ni: '+code:'Notes za BURE zimepakiwa!');
+        alert(bei>0?'Imepakiwa! Code ni: '+code:'Faili la BURE limepakiwa!');
         document.getElementById('frm').reset();mod('mUp',0);leta();
       }catch(err){alert('Hitilafu: '+err.message)}finally{btn.disabled=false;btn.textContent='Pakia Sasa'}
     }
@@ -144,3 +157,4 @@
   </script>
 </body>
 </html>
+
