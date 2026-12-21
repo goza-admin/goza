@@ -7,36 +7,45 @@
   <style>
     *{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,sans-serif}
     body{background:#f3f4f6;color:#1f2937}
-    header{background:linear-gradient(90deg,#047857,#15803d,#b91c1c);color:#fff;padding:16px;position:sticky;top:0;z-index:10;box-shadow:0 2px 6px rgba(0,0,0,.15)}
+    header{background:linear-gradient(90deg,#047857,#15803d,#b91c1c);color:#fff;padding:15px;position:sticky;top:0;z-index:10;box-shadow:0 2px 6px rgba(0,0,0,.15)}
     .nav{max-width:900px;margin:auto;display:flex;justify-content:space-between;align-items:center}
-    .nav h1{font-size:24px;font-weight:800}.nav p{font-size:12px;color:#d1fae5}
-    .btn-top{background:#fff;color:#065f46;border:none;padding:10px 16px;border-radius:8px;font-weight:700;cursor:pointer}
-    main{max-width:900px;margin:20px auto;padding:0 16px}
-    .search{background:#fff;padding:14px;border-radius:12px;display:flex;flex-wrap:wrap;gap:10px;margin-bottom:20px;box-shadow:0 1px 4px rgba(0,0,0,.08)}
-    .search input,.search select{padding:10px 12px;border:1px solid #d1d5db;border-radius:8px;font-size:15px}
-    .search input{flex:1;min-width:200px}
-    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px}
-    .card{background:#fff;padding:18px;border-radius:12px;border-left:5px solid #047857;box-shadow:0 2px 5px rgba(0,0,0,.06);display:flex;flex-direction:column;justify-content:space-between}
-    .badge{background:#fee2e2;color:#991b1b;font-size:12px;font-weight:700;padding:3px 10px;border-radius:6px;margin-bottom:8px;width:fit-content}
-    .card h3{font-size:17px;margin-bottom:14px}
-    .btn-dl{text-align:center;background:#047857;color:#fff;text-decoration:none;padding:10px;border-radius:8px;font-weight:600;font-size:14px}
+    .nav h1{font-size:23px;font-weight:800}.nav p{font-size:11px;color:#d1fae5}
+    .btn-top{background:#fff;color:#065f46;border:none;padding:9px 13px;border-radius:8px;font-weight:700;cursor:pointer;font-size:13px}
+    main{max-width:900px;margin:18px auto;padding:0 14px}
+    .search{background:#fff;padding:12px;border-radius:12px;display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+    .search input,.search select{padding:10px;border:1px solid #d1d5db;border-radius:8px;font-size:14px}
+    .search input{flex:1;min-width:190px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(265px,1fr));gap:14px}
+    .card{background:#fff;padding:16px;border-radius:12px;border-left:5px solid #047857;box-shadow:0 2px 5px rgba(0,0,0,.06);display:flex;flex-direction:column;justify-content:space-between}
+    .top{display:flex;justify-content:space-between;margin-bottom:8px}
+    .badge{background:#fee2e2;color:#991b1b;font-size:11px;font-weight:700;padding:3px 9px;border-radius:6px}
+    .price{background:#d1fae5;color:#065f46;font-size:11px;font-weight:800;padding:3px 9px;border-radius:6px}
+    .card h3{font-size:16px;margin-bottom:12px}
+    .btn-dl,.btn-pay{display:block;width:100%;text-align:center;border:none;color:#fff;text-decoration:none;padding:10px;border-radius:8px;font-weight:700;font-size:14px;cursor:pointer}
+    .btn-dl{background:#047857}.btn-pay{background:#b91c1c}
+    .adm{margin-top:8px;font-size:12px;background:#fef3c7;color:#92400e;padding:5px;border-radius:6px;text-align:center;font-weight:700}
     .status{text-align:center;color:#6b7280;grid-column:1/-1;padding:40px 10px}
-    .modal{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;align-items:center;justify-content:center;padding:16px;z-index:50}
+    .modal{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;align-items:center;justify-content:center;padding:14px;z-index:50}
     .modal.active{display:flex}
-    .box{background:#fff;width:100%;max-width:420px;padding:22px;border-radius:14px;border-top:5px solid #047857}
-    .m-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
-    .close{background:none;border:none;font-size:26px;color:#dc2626;cursor:pointer;font-weight:bold}
-    .field{margin-bottom:14px}.field label{display:block;font-size:13px;font-weight:600;margin-bottom:5px}
-    .field input,.field select{width:100%;padding:10px;border:1px solid #d1d5db;border-radius:8px;font-size:14px}
-    .btn-sub{width:100%;background:#047857;color:#fff;border:none;padding:12px;border-radius:8px;font-size:15px;font-weight:700;cursor:pointer}
+    .box{background:#fff;width:100%;max-width:410px;padding:20px;border-radius:14px;border-top:5px solid #047857;max-height:92vh;overflow-y:auto}
+    .m-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+    .close{background:none;border:none;font-size:25px;color:#dc2626;cursor:pointer;font-weight:bold}
+    .field{margin-bottom:11px}.field label{display:block;font-size:13px;font-weight:600;margin-bottom:4px}
+    .field input,.field select{width:100%;padding:9px;border:1px solid #d1d5db;border-radius:8px;font-size:14px}
+    .btn-sub{width:100%;background:#047857;color:#fff;border:none;padding:11px;border-radius:8px;font-size:15px;font-weight:700;cursor:pointer}
     .btn-sub:disabled{background:#9ca3af}
+    .pbox{background:#f0fdf4;border:1px solid #86efac;padding:11px;border-radius:10px;margin-bottom:12px;font-size:13px;line-height:1.5}
+    .btn-wa{display:block;text-align:center;background:#16a34a;color:#fff;text-decoration:none;padding:10px;border-radius:8px;font-weight:700;margin-bottom:12px;font-size:14px}
   </style>
 </head>
 <body>
   <header>
     <div class="nav">
       <div><h1>GOZA</h1><p>Notes na Past Papers za Vyuo</p></div>
-      <button class="btn-top" onclick="modal(1)">+ Pakia Notes</button>
+      <div style="display:flex;gap:7px">
+        <button class="btn-top" style="background:#fef3c7;color:#92400e" onclick="adm()">Admin</button>
+        <button class="btn-top" onclick="mod('mUp',1)">+ Pakia</button>
+      </div>
     </div>
   </header>
   <main>
@@ -49,70 +58,89 @@
     </div>
     <div id="list" class="grid"><p id="hali" class="status">Inapakia notes...</p></div>
   </main>
-  <div id="m" class="modal">
+  <div id="mUp" class="modal">
     <div class="box">
-      <div class="m-head"><h2>Pakia Notes Mpya</h2><button class="close" onclick="modal(0)">&times;</button></div>
+      <div class="m-head"><h3>Pakia Notes Mpya</h3><button class="close" onclick="mod('mUp',0)">&times;</button></div>
       <form id="frm" onsubmit="pakia(event)">
         <div class="field"><label>Nywila ya Admin</label><input type="password" id="pass" required placeholder="Ingiza nywila"></div>
         <div class="field"><label>Chuo</label><select id="chuo"><option>CBE</option><option>UDSM</option><option>UDOM</option><option>IFM</option><option>TIA</option><option>SAUT</option><option>MUST</option><option>ARDHI</option><option>MZUMBE</option><option>Vyuo Vingine</option></select></div>
-        <div class="field"><label>Jina la Somo / Moduli</label><input type="text" id="somo" required placeholder="Mfano: Bookkeeping ACT04101"></div>
+        <div class="field"><label>Jina la Somo</label><input type="text" id="somo" required placeholder="Mfano: Bookkeeping ACT04101"></div>
+        <div class="field"><label>Bei (TZS) — Weka 0 kama ni BURE</label><input type="number" id="bei" value="1000" min="0" required></div>
         <div class="field"><label>Faili la PDF</label><input type="file" id="pdf" accept="application/pdf" required></div>
         <button type="submit" id="btn" class="btn-sub">Pakia Sasa</button>
       </form>
     </div>
   </div>
+  <div id="mPay" class="modal">
+    <div class="box">
+      <div class="m-head"><h3>Fungua Notes Hizi</h3><button class="close" onclick="mod('mPay',0)">&times;</button></div>
+      <div class="pbox">
+        <p><strong id="pSomo"></strong> — <strong id="pBei" style="color:#b91c1c"></strong></p>
+        <hr style="margin:6px 0;border-color:#bbf7d0">
+        <p>1. Tuma pesa kwenda: <strong style="font-size:15px">0670 248 309</strong><br>Jina: <strong>HAMAD HAMAD</strong></p>
+        <p style="margin-top:5px">2. Tuma ujumbe WhatsApp upate <strong>Code</strong>:</p>
+      </div>
+      <a id="wa" href="#" target="_blank" class="btn-wa">Tuma Ujumbe WhatsApp</a>
+      <div class="field"><label>3. Ingiza Code uliyopewa:</label><input type="text" id="cIn" placeholder="Mfano: GZ-1234" style="text-transform:uppercase"></div>
+      <button onclick="hakiki()" class="btn-sub">Fungua PDF Sasa</button>
+    </div>
+  </div>
   <script>
-    const BASE = 'https://' + 'ldyvypsvphczljpkekfe.supabase.co';
-    const KEY = 'sb_publishable_4I-FikUv9GjJ3SdtrlWHbw_atPD6Nf5';
-    const HDR = { 'apikey': KEY, 'Authorization': 'Bearer ' + KEY };
-    let zote = [];
-    const modal = s => document.getElementById('m').classList.toggle('active', !!s);
-
-    async function leta() {
-      try {
-        const res = await fetch(BASE + '/rest/v1/notes?select=*&order=created_at.desc', { headers: HDR });
-        const data = await res.json();
-        if (!res.ok) throw new Error(data.message || 'Hitilafu ya kusoma database');
-        zote = Array.isArray(data) ? data : [];
-        onyesha(zote);
-      } catch (e) {
-        document.getElementById('hali').textContent = 'Hitilafu: ' + e.message;
-      }
+    const BASE='https://'+'ldyvypsvphczljpkekfe.supabase.co',KEY='sb_publishable_4I-FikUv9GjJ3SdtrlWHbw_atPD6Nf5';
+    const HDR={'apikey':KEY,'Authorization':'Bearer '+KEY};
+    let zote=[],sasa=null,isAdm=false;
+    const mod=(id,s)=>document.getElementById(id).classList.toggle('active',!!s);
+    const adm=()=>{if(prompt('Nywila ya Admin:')==='goza2026'){isAdm=true;onyesha(zote)}else alert('Nywila si sahihi!')};
+    async function leta(){
+      try{
+        const r=await fetch(BASE+'/rest/v1/notes?select=*&order=created_at.desc',{headers:HDR});
+        const d=await r.json();if(!r.ok)throw new Error(d.message);
+        zote=Array.isArray(d)?d:[];onyesha(zote);
+      }catch(e){document.getElementById('hali').textContent='Hitilafu: '+e.message}
     }
-    function onyesha(arr) {
-      const el = document.getElementById('list');
-      el.innerHTML = arr.length ? arr.map(i => `<div class="card"><div><div class="badge">${i.chuo}</div><h3>${i.somo}</h3></div><a href="${i.file_url}" target="_blank" class="btn-dl">Fungua / Pakua PDF</a></div>`).join('') : '<p class="status">Hakuna notes bado. Bonyeza + Pakia Notes kuweka za kwanza.</p>';
+    function onyesha(arr){
+      const el=document.getElementById('list');
+      if(!arr.length){el.innerHTML='<p class="status">Hakuna notes bado. Bonyeza + Pakia.</p>';return}
+      el.innerHTML=arr.map(i=>{
+        const b=Number(i.bei||0),ok=b===0||localStorage.getItem('p_'+i.id);
+        return `<div class="card"><div><div class="top"><span class="badge">${i.chuo}</span><span class="price">${b===0?'BURE':'TZS '+b.toLocaleString()}</span></div><h3>${i.somo}</h3></div>${ok?`<a href="${i.file_url}" target="_blank" class="btn-dl">Fungua / Pakua PDF</a>`:`<button class="btn-pay" onclick="lipa(${i.id})">Lipia TZS ${b.toLocaleString()}</button>`}${isAdm&&b>0?`<div class="adm">Code: ${i.code||'GOZA100'}</div>`:''}</div>`;
+      }).join('');
     }
-    function chuja() {
-      const q = document.getElementById('q').value.toLowerCase(), c = document.getElementById('fChuo').value;
-      onyesha(zote.filter(i => i.somo.toLowerCase().includes(q) && (!c || i.chuo === c)));
+    function chuja(){
+      const q=document.getElementById('q').value.toLowerCase(),c=document.getElementById('fChuo').value;
+      onyesha(zote.filter(i=>i.somo.toLowerCase().includes(q)&&(!c||i.chuo===c)));
     }
-    async function pakia(e) {
+    function lipa(id){
+      sasa=zote.find(x=>x.id===id);
+      document.getElementById('pSomo').textContent=sasa.somo+' ('+sasa.chuo+')';
+      document.getElementById('pBei').textContent='TZS '+Number(sasa.bei).toLocaleString();
+      const t=encodeURIComponent(`Habari Hamad, nimelipia TZS ${sasa.bei} kwa notes: ${sasa.somo} (${sasa.chuo}). Naomba Code.`);
+      document.getElementById('wa').href='https://'+'wa.me/255670248309?text='+t;
+      document.getElementById('cIn').value='';mod('mPay',1);
+    }
+    function hakiki(){
+      const c=document.getElementById('cIn').value.trim().toUpperCase();
+      if(c&&c===String(sasa.code||'GOZA100').toUpperCase()){
+        localStorage.setItem('p_'+sasa.id,'1');alert('Notes zimefunguliwa!');mod('mPay',0);onyesha(zote);window.open(sasa.file_url,'_blank');
+      }else alert('Code si sahihi!');
+    }
+    async function pakia(e){
       e.preventDefault();
-      if (document.getElementById('pass').value !== 'goza2026') return alert('Nywila si sahihi!');
-      const f = document.getElementById('pdf').files[0], btn = document.getElementById('btn');
-      btn.disabled = true; btn.textContent = 'Inapakia PDF...';
-      try {
-        const path = Date.now() + '_' + f.name.replace(/[^a-zA-Z0-9._-]/g, '_');
-        const up = await fetch(BASE + '/storage/v1/object/notes/' + path, {
-          method: 'POST',
-          headers: { ...HDR, 'Content-Type': 'application/pdf', 'x-upsert': 'true' },
-          body: f
-        });
-        if (!up.ok) { const err = await up.json(); throw new Error(err.message || 'Imeshindwa kupakia PDF'); }
-        const fileUrl = BASE + '/storage/v1/object/public/notes/' + path;
-        const db = await fetch(BASE + '/rest/v1/notes', {
-          method: 'POST',
-          headers: { ...HDR, 'Content-Type': 'application/json', 'Prefer': 'return=minimal' },
-          body: JSON.stringify({ chuo: document.getElementById('chuo').value, somo: document.getElementById('somo').value, file_url: fileUrl })
-        });
-        if (!db.ok) { const err = await db.json(); throw new Error(err.message || 'Imeshindwa kuhifadhi taarifa'); }
-        alert('Hongera! Notes zimepakiwa!'); document.getElementById('frm').reset(); modal(0); leta();
-      } catch (err) { alert('Hitilafu: ' + err.message); }
-      finally { btn.disabled = false; btn.textContent = 'Pakia Sasa'; }
+      if(document.getElementById('pass').value!=='goza2026')return alert('Nywila si sahihi!');
+      const f=document.getElementById('pdf').files[0],btn=document.getElementById('btn');
+      btn.disabled=true;btn.textContent='Inapakia...';
+      try{
+        const p=Date.now()+'_'+f.name.replace(/[^a-zA-Z0-9._-]/g,'_');
+        const up=await fetch(BASE+'/storage/v1/object/notes/'+p,{method:'POST',headers:{...HDR,'Content-Type':'application/pdf','x-upsert':'true'},body:f});
+        if(!up.ok)throw new Error('Imeshindwa kupakia PDF');
+        const code='GZ-'+Math.floor(1000+Math.random()*9000),bei=Number(document.getElementById('bei').value||0);
+        const db=await fetch(BASE+'/rest/v1/notes',{method:'POST',headers:{...HDR,'Content-Type':'application/json','Prefer':'return=minimal'},body:JSON.stringify({chuo:document.getElementById('chuo').value,somo:document.getElementById('somo').value,file_url:BASE+'/storage/v1/object/public/notes/'+p,bei:bei,code:code})});
+        if(!db.ok)throw new Error('Imeshindwa kuhifadhi');
+        alert(bei>0?'Imepakiwa! Code ni: '+code:'Notes za BURE zimepakiwa!');
+        document.getElementById('frm').reset();mod('mUp',0);leta();
+      }catch(err){alert('Hitilafu: '+err.message)}finally{btn.disabled=false;btn.textContent='Pakia Sasa'}
     }
     leta();
   </script>
 </body>
 </html>
-
