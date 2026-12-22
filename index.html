@@ -12,9 +12,12 @@
     .nav h1{font-size:23px;font-weight:800}.nav p{font-size:11px;color:#d1fae5}
     .btn-top{background:#fff;color:#065f46;border:none;padding:9px 13px;border-radius:8px;font-weight:700;cursor:pointer;font-size:13px}
     main{max-width:900px;margin:18px auto;padding:0 14px}
-    .search{background:#fff;padding:12px;border-radius:12px;display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+    .search{background:#fff;padding:12px;border-radius:12px;display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px;box-shadow:0 1px 4px rgba(0,0,0,.08)}
     .search input,.search select{padding:10px;border:1px solid #d1d5db;border-radius:8px;font-size:14px}
     .search input{flex:1;min-width:170px}
+    .adm-panel{display:none;background:#fef3c7;border:1px solid #f59e0b;padding:12px;border-radius:10px;margin-bottom:16px;justify-content:space-between;align-items:center;gap:10px}
+    .adm-panel.show{display:flex}
+    .btn-copy{background:#1d4ed8;color:#fff;border:none;padding:9px 14px;border-radius:8px;font-weight:700;font-size:13px;cursor:pointer}
     .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(265px,1fr));gap:14px}
     .card{background:#fff;padding:16px;border-radius:12px;border-left:5px solid #047857;box-shadow:0 2px 5px rgba(0,0,0,.06);display:flex;flex-direction:column;justify-content:space-between}
     .top{display:flex;justify-content:space-between;align-items:center;gap:4px;margin-bottom:8px;flex-wrap:wrap}
@@ -53,6 +56,10 @@
     </div>
   </header>
   <main>
+    <div id="admPanel" class="adm-panel">
+      <span style="font-size:13px;font-weight:700;color:#92400e">Hali ya Admin Imewashwa</span>
+      <button class="btn-copy" onclick="kopiCodes()">Kopi Codes Zote</button>
+    </div>
     <div class="search">
       <input type="text" id="q" onkeyup="chuja()" placeholder="Tafuta jina la somo...">
       <select id="fAina" onchange="chuja()">
@@ -99,7 +106,19 @@
     const HDR={'apikey':KEY,'Authorization':'Bearer '+KEY};
     let zote=[],sasa=null,isAdm=false;
     const mod=(id,s)=>document.getElementById(id).classList.toggle('active',!!s);
-    const adm=()=>{if(prompt('Nywila ya Admin:')==='goza2026'){isAdm=true;onyesha(zote)}else alert('Nywila si sahihi!')};
+    function adm(){
+      if(prompt('Nywila ya Admin:')==='goza2026'){
+        isAdm=true;document.getElementById('admPanel').classList.add('show');onyesha(zote);
+      }else alert('Nywila si sahihi!');
+    }
+    function kopiCodes(){
+      if(!zote.length)return alert('Hakuna faili bado.');
+      const txt='ORODHA YA CODES ZA GOZA:\n\n'+zote.map((i,idx)=>{
+        const b=Number(i.bei||0);
+        return `${idx+1}. ${i.chuo} | ${i.aina||'Notes'} | ${i.somo} -> ${b>0?'Code: '+(i.code||'GOZA100'):'BURE'}`;
+      }).join('\n');
+      navigator.clipboard.writeText(txt).then(()=>alert('Codes zote zimekopiwa! Sasa fungua Notes App ya simu yako na ubonyeze Paste.')).catch(()=>prompt('Kopi maandishi haya:',txt));
+    }
     async function leta(){
       try{
         const r=await fetch(BASE+'/rest/v1/notes?select=*&order=created_at.desc',{headers:HDR});
