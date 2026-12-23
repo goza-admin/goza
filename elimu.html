@@ -33,7 +33,7 @@ footer{text-align:center;padding:15px;background:#0d47a1;color:#fff;margin-top:3
 <nav>
 <a href="index.html" class="btn-back">&larr; Rudi Goza</a>
 <a href="#bure">Makala (4)</a>
-<a href="#nyenzo">Vitabu PDF (2)</a>
+<a href="#nyenzo">Vitabu PDF (4)</a>
 </nav>
 
 <div class="container">
@@ -72,7 +72,7 @@ footer{text-align:center;padding:15px;background:#0d47a1;color:#fff;margin-top:3
 </div>
 
 <div class="card">
-<span class="badge-free">MPYA &bull; SOMA BURE</span>
+<span class="badge-free">SOMA BURE</span>
 <h3>3. Mbinu 4 za Kufaulu Mitihani ya Hesabu za Biashara</h3>
 <p>Wanafunzi wengi hukwama kwenye mitihani ya hesabu siyo kwa sababu hawajui, bali kwa kukosa mbinu za uchambuzi wa maswali...</p>
 <button class="btn" onclick="fungua('m3',this)">Soma Makala Yote</button>
@@ -87,7 +87,7 @@ footer{text-align:center;padding:15px;background:#0d47a1;color:#fff;margin-top:3
 </div>
 
 <div class="card">
-<span class="badge-free">MPYA &bull; SOMA BURE</span>
+<span class="badge-free">SOMA BURE</span>
 <h3>4. Kabla Hujachukua Mkopo wa Biashara: Mambo 3 ya Kupima</h3>
 <p>Mkopo unaweza kukuza biashara yako mara dufu au kuiua kabisa ndani ya miezi michache. Pima vigezo hivi vitatu kwanza...</p>
 <button class="btn" onclick="fungua('m4',this)">Soma Makala Yote</button>
@@ -100,20 +100,34 @@ footer{text-align:center;padding:15px;background:#0d47a1;color:#fff;margin-top:3
 </div>
 </div>
 
-<h2 class="section-title" id="nyenzo">Nyenzo &amp; Vitabu vya PDF (Pakua Sasa)</h2>
+<h2 class="section-title" id="nyenzo">Maktaba ya Vitabu vya PDF (Tsh 1,000 Kila Kimoja)</h2>
 
 <div class="card">
 <span class="badge-paid">TSH 1,000 TU</span>
 <h3>1. Mwongozo Kamili wa Uhasibu na Hesabu za Biashara (PDF)</h3>
-<p>Kitabu chenye sura 4 za kitaaluma: Misingi ya Double-Entry, Uchunguzi Kifani (Income Statement), Financial Ratios, na Maswali ya Mitihani yenye majibu.</p>
-<a href="https://wa.me/255670248309?text=Habari,%20nahitaji%20Kitabu%20cha%20Uhasibu%20(Tsh%201000)" class="btn btn-wa" target="_blank">Lipia na Pakua (WhatsApp)</a>
+<p>Sura 4 za kitaaluma: Misingi ya Double-Entry, Income Statement (Case Study), Financial Ratios, na Maswali ya Mitihani yenye majibu.</p>
+<button class="btn btn-wa" onclick="nunua('Mwongozo Kamili wa Uhasibu na Hesabu za Biashara')">Lipia na Pakua (WhatsApp)</button>
 </div>
 
 <div class="card">
 <span class="badge-paid">TSH 1,000 TU</span>
 <h3>2. Mwongozo wa Kuanzisha na Kukuza Biashara Ndogo Mtaji Mdogo (PDF)</h3>
-<p>Jifunze jinsi ya kuchagua wazo la biashara lenye faida, kupanga bei za ushindani, kutafuta wateja wa kudumu, na kuepuka makosa yanayoua biashara changa.</p>
-<a href="https://wa.me/255670248309?text=Habari,%20nahitaji%20Kitabu%20cha%20Biashara%20Ndogo%20(Tsh%201000)" class="btn btn-wa" target="_blank">Lipia na Pakua (WhatsApp)</a>
+<p>Utafiti wa soko, kanuni za kupanga bei za ushindani, mbinu za kukuza mtaji bila bajeti kubwa, na makosa 5 yanayoua biashara changa.</p>
+<button class="btn btn-wa" onclick="nunua('Mwongozo wa Kuanzisha na Kukuza Biashara Ndogo')">Lipia na Pakua (WhatsApp)</button>
+</div>
+
+<div class="card">
+<span class="badge-paid">MPYA &bull; TSH 1,000 TU</span>
+<h3>3. Benki ya Maswali na Majibu: Elementary Business Mathematics (PDF)</h3>
+<p>Maswali ya mitihani yaliyokokotolewa hatua kwa hatua: Trade &amp; Cash Discounts, Compound Interest, Break-Even Analysis, na kanuni zote muhimu.</p>
+<button class="btn btn-wa" onclick="nunua('Benki ya Maswali na Majibu: Business Mathematics')">Lipia na Pakua (WhatsApp)</button>
+</div>
+
+<div class="card">
+<span class="badge-paid">MPYA &bull; TSH 1,000 TU</span>
+<h3>4. Mwongozo wa Kodi za Biashara Ndogo na Ujasiriamali Tanzania (PDF)</h3>
+<p>Hatua za kupata TIN, BRELA na Leseni, jedwali la kodi ya makadirio ya TRA (Presumptive Tax), na matumizi ya risiti za EFD/VFD.</p>
+<button class="btn btn-wa" onclick="nunua('Mwongozo wa Kodi za Biashara Ndogo Tanzania')">Lipia na Pakua (WhatsApp)</button>
 </div>
 </div>
 
@@ -121,14 +135,16 @@ footer{text-align:center;padding:15px;background:#0d47a1;color:#fff;margin-top:3
 <p>&copy; 2026 Goza - ElimuBiashara Hub | <a href="sera.html" style="color:#ffca28;text-decoration:none;">Kuhusu Sisi &amp; Sera ya Faragha</a></p>
 </footer>
 
-
-
-
 <script>
 function fungua(id,btn){
 var x=document.getElementById(id);
 if(x.style.display==="block"){x.style.display="none";btn.innerText="Soma Makala Yote";}
 else{x.style.display="block";btn.innerText="Funga Makala";}
+}
+function nunua(kitabu){
+var namba="255" + "670248309";
+var ujumbe=encodeURIComponent("Habari, nahitaji " + kitabu + " (Tsh 1,000)");
+window.open("https://wa.me" + namba + "?text=" + ujumbe, "_blank");
 }
 </script>
 </body>
