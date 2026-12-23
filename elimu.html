@@ -5,59 +5,107 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ElimuBiashara Hub - Goza</title>
     <style>
-        body { font-family: Arial, sans-serif; margin: 0; padding: 0; background-color: #f4f6f9; color: #333; }
+        body { font-family: Arial, sans-serif; margin: 0; padding: 0; background-color: #f4f6f9; color: #333; line-height: 1.6; }
         header { background-color: #0d47a1; color: white; padding: 20px; text-align: center; }
-        nav { background-color: #1565c0; padding: 12px; text-align: center; }
-        nav a { color: white; text-decoration: none; margin: 0 12px; font-weight: bold; }
+        nav { background-color: #1565c0; padding: 12px; text-align: center; position: sticky; top: 0; }
+        nav a { color: white; text-decoration: none; margin: 0 12px; font-weight: bold; font-size: 14px; }
         .btn-back { background-color: #ffca28; color: #000; padding: 6px 12px; border-radius: 5px; }
         .container { max-width: 900px; margin: 20px auto; padding: 15px; }
-        .ad-banner { background-color: #e0e0e0; text-align: center; padding: 15px; margin-bottom: 20px; border: 1px dashed #999; font-size: 14px; }
+        .ad-banner { background-color: #e0e0e0; text-align: center; padding: 15px; margin-bottom: 20px; border: 1px dashed #999; font-size: 13px; color: #555; }
         .card { background: white; padding: 20px; margin-bottom: 20px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
-        .badge-free { background-color: #2e7d32; color: white; padding: 4px 8px; border-radius: 4px; font-size: 12px; }
-        .badge-paid { background-color: #ef6c00; color: white; padding: 4px 8px; border-radius: 4px; font-size: 12px; }
-        .btn { display: inline-block; padding: 10px 15px; background-color: #0d47a1; color: white; text-decoration: none; border-radius: 5px; margin-top: 10px; }
-        footer { text-align: center; padding: 15px; background-color: #0d47a1; color: white; margin-top: 30px; }
+        .badge-free { background-color: #2e7d32; color: white; padding: 4px 8px; border-radius: 4px; font-size: 12px; font-weight: bold; }
+        .badge-paid { background-color: #ef6c00; color: white; padding: 4px 8px; border-radius: 4px; font-size: 12px; font-weight: bold; }
+        .btn { display: inline-block; padding: 10px 16px; background-color: #0d47a1; color: white; border: none; border-radius: 5px; margin-top: 10px; cursor: pointer; font-weight: bold; font-size: 14px; text-decoration: none; }
+        .btn:hover { background-color: #08306b; }
+        .full-article { display: none; margin-top: 15px; padding-top: 15px; border-top: 1px solid #ddd; background-color: #fafafa; padding: 15px; border-radius: 6px; }
+        .example-box { background-color: #e3f2fd; border-left: 4px solid #0d47a1; padding: 10px 15px; margin: 10px 0; }
+        footer { text-align: center; padding: 15px; background-color: #0d47a1; color: white; margin-top: 30px; font-size: 14px; }
     </style>
 </head>
 <body>
 
 <header>
     <h1>ElimuBiashara Hub</h1>
-    <p>Jifunze Biashara, Uhasibu wa Vitendo, na Usimamizi wa Fedha</p>
+    <p>Maarifa ya Biashara, Uhasibu wa Vitendo, na Usimamizi wa Fedha</p>
 </header>
 
 <nav>
-    <a href="index.html" class="btn-back">&larr; Rudi Mwanzo</a>
+    <a href="index.html" class="btn-back">&larr; Rudi Goza</a>
     <a href="#bure">Makala za Bure</a>
     <a href="#nyenzo">Nyenzo & PDFs</a>
 </nav>
 
 <div class="container">
-    <!-- Eneo la Matangazo (Google AdSense) -->
+    <!-- Eneo la Matangazo -->
     <div class="ad-banner">
-        [ ENEO LA MATANGAZO YA GOOGLE ADSENSE - LINAINGIZA PESA KILA MTU AKITEMBELEA ]
+        [ ENEO LA MATANGAZO YA GOOGLE ADSENSE - LITAINGIZA PESA MTANDAO UKIPATA WATEMBELEAJI ]
     </div>
 
-    <!-- Makala ya Bure -->
+    <!-- Makala ya 1 -->
     <div class="card" id="bure">
         <span class="badge-free">SOMA BURE</span>
-        <h2>Jinsi ya Kutofautisha Mtaji na Faida Kwenye Biashara Ndogo</h2>
-        <p>Wafanyabiashara wengi huchanganya pesa ya mauzo ya kila siku na faida halisi. Jifunze kanuni tatu rahisi za kulinda mtaji wako...</p>
-        <a href="#" class="btn">Soma Makala Yote</a>
+        <h2>1. Jinsi ya Kutofautisha Mtaji na Faida Kwenye Biashara Ndogo</h2>
+        <p>Wafanyabiashara wengi huchanganya pesa ya mauzo ya kila siku na faida halisi, hali inayosababisha biashara kufa bila kujua...</p>
+        <button class="btn" onclick="funguaMakala('makala1', this)">Soma Makala Yote</button>
+
+        <div id="makala1" class="full-article">
+            <h3>Kanuni 3 za Kulinda Mtaji Wako</h3>
+            <p>Kosa kubwa linalofanywa na wajasiriamali wengi ni kuona pesa nyingi kwenye droo au kwenye simu mwisho wa siku na kudhani yote ni faida ya kutumia.</p>
+            <ul>
+                <li><strong>1. Mauzo siyo Faida:</strong> Ukiuza bidhaa ya Tsh 50,000, siyo pesa yote ni yako. Lazima utoe gharama ulizonunulia bidhaa hiyo (Mtaji).</li>
+                <li><strong>2. Toa Gharama za Uendeshaji:</strong> Usafiri, umeme, kodi ya fremu, na mifuko ya kufungashia ni sehemu ya gharama za biashara.</li>
+                <li><strong>3. Jilipe Mshahara Mdogo:</strong> Weka kiwango maalumu cha kujilipa kwa wiki au mwezi badala ya kuchukua pesa ovyo dukani.</li>
+            </ul>
+            <div class="example-box">
+                <strong>Mfano Halisi:</strong> Umenunua katoni ya sabuni kwa <strong>Tsh 20,000</strong> (Mtaji) na kulipa nauli <strong>Tsh 2,000</strong>. Umeuza sabuni zote ukakusanya <strong>Tsh 28,000</strong> (Mauzo).<br>
+                <em>Faida yako halisi ni:</em> 28,000 - (20,000 + 2,000) = <strong>Tsh 6,000 tu!</strong> Ile Tsh 22,000 irudishwe kununua mzigo mwingine.
+            </div>
+        </div>
+    </div>
+
+    <!-- Makala ya 2 -->
+    <div class="card">
+        <span class="badge-free">SOMA BURE</span>
+        <h2>2. Mbinu Rahisi ya Kuandika Daftari la Mauzo na Matumizi</h2>
+        <p>Huna haja ya kuwa mhasibu mkubwa ili kujua kama biashara yako inakua au inashuka. Jifunze kutumia daftari la kurasa mbili...</p>
+        <button class="btn" onclick="funguaMakala('makala2', this)">Soma Makala Yote</button>
+
+        <div id="makala2" class="full-article">
+            <h3>Mfumo wa Kurasa Mbili (Pesa Inayoingia na Inayotoka)</h3>
+            <p>Kila siku jioni kabla hujafunga biashara, tumia dakika 5 kuandika mambo haya mawili:</p>
+            <ul>
+                <li><strong>Upande wa Kushoto (Pesa Iliyoingia):</strong> Andika jumla ya mauzo ya taslimu (*Cash*) na mauzo ya simu (*M-Pesa/Tigo Pesa*) kwa siku hiyo.</li>
+                <li><strong>Upande wa Kulia (Pesa Iliyotoka):</strong> Andika kila shilingi uliyotoa siku hiyo, hata kama ni Tsh 500 ya maji au vocha ya kupigia wateja.</li>
+            </ul>
+            <p>Ukifanya hivi kwa siku 30, utaona wazi wapi pesa zako zinapotelea na bidhaa zipi zinakuingizia faida kubwa zaidi.</p>
+        </div>
     </div>
 
     <!-- Nyenzo ya Kulipia -->
     <div class="card" id="nyenzo">
         <span class="badge-paid">TSH 1,000 TU</span>
         <h2>Muongozo Kamili wa Hesabu za Biashara (PDF + Mifano Halisi)</h2>
-        <p>Pakua kitabu kifupi chenye maswali na majibu yaliyofafanuliwa kwa Kiswahili na Kiingereza. Kinafaa kwa wanafunzi na wajasiriamali.</p>
-        <a href="#" class="btn">Lipia na Pakua (M-Pesa / Tigo Pesa)</a>
+        <p>Pakua kitabu kifupi chenye maswali na majibu yaliyofafanuliwa kwa Kiswahili na Kiingereza. Kinafaa kwa wanafunzi wa vyuo na wajasiriamali.</p>
+        <a href="#malipo" class="btn">Lipia na Pakua (M-Pesa / Tigo Pesa)</a>
     </div>
 </div>
 
 <footer>
     <p>&copy; 2026 Goza - ElimuBiashara Hub. Haki zote zimehifadhiwa.</p>
 </footer>
+
+<script>
+    function funguaMakala(id, btn) {
+        var makala = document.getElementById(id);
+        if (makala.style.display === "block") {
+            makala.style.display = "none";
+            btn.innerText = "Soma Makala Yote";
+        } else {
+            makala.style.display = "block";
+            btn.innerText = "Funga Makala";
+        }
+    }
+</script>
 
 </body>
 </html>
